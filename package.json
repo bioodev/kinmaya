@@ -1,0 +1,51 @@
+{
+  "name": "kinmaya",
+  "version": "0.1.0",
+  "description": "Maya Calendar Application - Culturally sensitive Maya calendar with AI-powered interpretations",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "pnpm run --parallel dev",
+    "build": "pnpm run --recursive build",
+    "test": "pnpm run --recursive test",
+    "lint": "pnpm run --recursive lint",
+    "lint:fix": "pnpm run --recursive lint:fix",
+    "type-check": "pnpm run --recursive type-check",
+    "clean": "pnpm run --recursive clean && rm -rf node_modules",
+    "engine:dev": "pnpm --filter maya-engine dev",
+    "engine:build": "pnpm --filter maya-engine build",
+    "engine:test": "pnpm --filter maya-engine test",
+    "web:dev": "pnpm --filter maya-web dev",
+    "web:build": "pnpm --filter maya-web build",
+    "web:preview": "pnpm --filter maya-web preview"
+  },
+  "keywords": [
+    "maya",
+    "calendar",
+    "tzolkin",
+    "haab",
+    "mesoamerican",
+    "cultural",
+    "ai",
+    "typescript"
+  ],
+  "author": "Kinmaya Team",
+  "license": "MIT",
+  "devDependencies": {
+    "@typescript-eslint/eslint-plugin": "^6.21.0",
+    "@typescript-eslint/parser": "^6.21.0",
+    "eslint": "^8.56.0",
+    "eslint-config-prettier": "^9.1.0",
+    "eslint-plugin-import": "^2.29.1",
+    "prettier": "^3.2.5",
+    "typescript": "^5.3.3"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "pnpm": ">=8.0.0"
+  },
+  "packageManager": "pnpm@8.15.1"
+}

@@ -1,0 +1,68 @@
+{
+  "name": "@kinmaya/maya-engine",
+  "version": "0.1.0",
+  "description": "Core Maya calendar calculation engine - Precise GMT correlation algorithms",
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    },
+    "./calculations": {
+      "import": "./dist/calculations/index.js",
+      "types": "./dist/calculations/index.d.ts"
+    },
+    "./types": {
+      "import": "./dist/types/index.js",
+      "types": "./dist/types/index.d.ts"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "test": "vitest",
+    "test:run": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "lint": "eslint src --ext .ts",
+    "lint:fix": "eslint src --ext .ts --fix",
+    "type-check": "tsc --noEmit",
+    "clean": "rm -rf dist",
+    "prepublishOnly": "pnpm run build"
+  },
+  "keywords": [
+    "maya",
+    "calendar",
+    "tzolkin",
+    "haab",
+    "long-count",
+    "gmt-correlation",
+    "mesoamerican",
+    "astronomy",
+    "mathematics"
+  ],
+  "author": "Kinmaya Team",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^20.11.17",
+    "@vitest/coverage-v8": "^1.2.2",
+    "tsup": "^8.0.2",
+    "typescript": "^5.3.3",
+    "vitest": "^1.2.2"
+  },
+  "dependencies": {},
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/kinmaya/kinmaya.git",
+    "directory": "packages/maya-engine"
+  }
+}
