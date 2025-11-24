@@ -10,14 +10,6 @@
     ".": {
       "import": "./dist/index.js",
       "types": "./dist/index.d.ts"
-    },
-    "./calculations": {
-      "import": "./dist/calculations/index.js",
-      "types": "./dist/calculations/index.d.ts"
-    },
-    "./types": {
-      "import": "./dist/types/index.js",
-      "types": "./dist/types/index.d.ts"
     }
   },
   "files": [

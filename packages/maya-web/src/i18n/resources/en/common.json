@@ -1,0 +1,82 @@
+{
+  "navigation": {
+    "dailySync": "Daily Sync",
+    "calculator": "Calculator",
+    "advanced": "Advanced",
+    "natalChart": "Natal Chart",
+    "compatibility": "Compatibility",
+    "aiGuide": "AI Guide",
+    "profiles": "Profiles",
+    "dreamspell": "Dreamspell ⚠️"
+  },
+  "buttons": {
+    "calculate": "Calculate",
+    "save": "Save",
+    "cancel": "Cancel",
+    "edit": "Edit",
+    "delete": "Delete",
+    "back": "Back",
+    "next": "Next",
+    "previous": "Previous",
+    "reset": "Reset",
+    "export": "Export",
+    "import": "Import",
+    "refresh": "Refresh",
+    "retry": "Retry",
+    "close": "Close",
+    "confirm": "Confirm",
+    "submit": "Submit",
+    "clear": "Clear",
+    "copy": "Copy",
+    "download": "Download"
+  },
+  "actions": {
+    "loading": "Loading...",
+    "saving": "Saving...",
+    "calculating": "Calculating...",
+    "processing": "Processing...",
+    "searching": "Searching...",
+    "uploading": "Uploading...",
+    "downloading": "Downloading...",
+    "connecting": "Connecting...",
+    "synchronizing": "Synchronizing..."
+  },
+  "status": {
+    "success": "Success",
+    "error": "Error",
+    "warning": "Warning",
+    "info": "Information",
+    "pending": "Pending",
+    "completed": "Completed",
+    "failed": "Failed",
+    "ready": "Ready",
+    "active": "Active",
+    "inactive": "Inactive"
+  },
+  "time": {
+    "today": "Today",
+    "yesterday": "Yesterday",
+    "tomorrow": "Tomorrow",
+    "now": "Now",
+    "ago": "ago",
+    "from_now": "from now",
+    "days": "days",
+    "hours": "hours",
+    "minutes": "minutes",
+    "seconds": "seconds"
+  },
+  "forms": {
+    "required": "Required",
+    "optional": "Optional",
+    "invalid": "Invalid",
+    "valid": "Valid",
+    "email": "Email",
+    "password": "Password",
+    "name": "Name",
+    "date": "Date",
+    "time": "Time",
+    "search": "Search",
+    "filter": "Filter",
+    "sort": "Sort"
+  }
+}

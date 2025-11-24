@@ -1,0 +1,82 @@
+{
+  "navigation": {
+    "dailySync": "Ri Q'ij Richin Cholaj",
+    "calculator": "Ajilanem",
+    "advanced": "Nima'q",
+    "natalChart": "Wuj Richin Alaxik",
+    "compatibility": "Utz Kejunimaxik",
+    "aiGuide": "K'axtun Achi'",
+    "profiles": "Taq Ruwach",
+    "dreamspell": "Dreamspell ⚠️"
+  },
+  "buttons": {
+    "calculate": "Tajin",
+    "save": "Tik'oje'",
+    "cancel": "Tiq'ate'",
+    "edit": "Tijal",
+    "delete": "Tiyuje'",
+    "back": "Tzolin",
+    "next": "Jun chik",
+    "previous": "Rukan",
+    "reset": "Tikamisaj chik",
+    "export": "Tel bi'",
+    "import": "Tik'oje' pa",
+    "refresh": "Tik'ex chik",
+    "retry": "Tisolij chik",
+    "close": "Titz'apij",
+    "confirm": "Tijiq'ij",
+    "submit": "Titaq",
+    "clear": "Tijosq'ij",
+    "copy": "Tiwachib'ej",
+    "download": "Tik'am"
+  },
+  "actions": {
+    "loading": "Nk'oji'...",
+    "saving": "Nik'oje'...",
+    "calculating": "Najin...",
+    "processing": "Nisamaj...",
+    "searching": "Nitzukuj...",
+    "uploading": "Nitaq...",
+    "downloading": "Nik'am...",
+    "connecting": "Niximon...",
+    "synchronizing": "Nicholajin..."
+  },
+  "status": {
+    "success": "Xb'e",
+    "error": "Sachoj",
+    "warning": "K'ayewal",
+    "info": "Rutzijol",
+    "pending": "Oyewal",
+    "completed": "Xk'is",
+    "failed": "Xsach",
+    "ready": "Chom",
+    "active": "Nisamaj",
+    "inactive": "Man nisamaj ta"
+  },
+  "time": {
+    "today": "Wakami",
+    "yesterday": "Iwir",
+    "tomorrow": "Chwa'q",
+    "now": "Wakami",
+    "ago": "kan",
+    "from_now": "pa",
+    "days": "q'ij",
+    "hours": "ramaj",
+    "minutes": "ch'utiramaj",
+    "seconds": "ch'utilowem"
+  },
+  "forms": {
+    "required": "K'atzinel",
+    "optional": "Man k'o ta ruk'u'x",
+    "invalid": "Itzel",
+    "valid": "Utz",
+    "email": "Taqoya'l",
+    "password": "Ewan tzij",
+    "name": "B'i'aj",
+    "date": "Q'ij",
+    "time": "Ramaj",
+    "search": "Kanoq",
+    "filter": "Chay",
+    "sort": "Nuchin"
+  }
+}

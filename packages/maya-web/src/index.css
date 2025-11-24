@@ -1,0 +1,508 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Dark theme - enhanced contrast for better readability */
+    --background: 220 30% 10%;
+    --foreground: 210 15% 96%;
+    --card: 220 30% 14%;
+    --card-foreground: 210 15% 96%;
+    --popover: 220 30% 14%;
+    --popover-foreground: 210 15% 96%;
+    --primary: 142 76% 38%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 215 30% 18%;
+    --secondary-foreground: 210 15% 96%;
+    --muted: 215 30% 18%;
+    --muted-foreground: 217.9 12% 82%;
+    --accent: 215 30% 18%;
+    --accent-foreground: 210 15% 96%;
+    --destructive: 0 65% 35%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 215 30% 24%;
+    --input: 215 30% 24%;
+    --ring: 142 76% 38%;
+    --radius: 0.5rem;
+  }
+
+  .light {
+    /* Light theme - improved contrast with soft gray base */
+    --background: 210 20% 97%;
+    --foreground: 224 71.4% 4.1%;
+    --card: 0 0% 100%;
+    --card-foreground: 224 71.4% 4.1%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 224 71.4% 4.1%;
+    --primary: 142 76% 36%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 210 40% 94%;
+    --secondary-foreground: 222.2 84% 4.9%;
+    --muted: 210 40% 94%;
+    --muted-foreground: 215.4 16.3% 38%;
+    --accent: 210 40% 94%;
+    --accent-foreground: 222.2 84% 4.9%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 20% 98%;
+    --border: 214.3 31.8% 89.4%;
+    --input: 214.3 31.8% 89.4%;
+    --ring: 142 76% 36%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+@layer base {
+  html {
+    font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  }
+
+  /* Títulos elegantes con Playfair Display y mejor contraste */
+  h1,
+  h2,
+  h3,
+  .heading {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: hsl(var(--foreground));
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+  }
+
+  /* Títulos principales más prominentes en modo oscuro */
+  h1 {
+    font-weight: 700;
+    color: hsl(var(--foreground));
+  }
+
+  h2 {
+    font-weight: 600;
+    color: hsl(var(--foreground));
+  }
+
+  h3 {
+    font-weight: 500;
+    color: hsl(var(--foreground));
+  }
+
+  /* Mejor legibilidad del texto */
+  body {
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Texto mejorado para mejor contraste */
+  .text-content {
+    color: hsl(var(--foreground));
+    line-height: 1.7;
+  }
+
+  .text-content-muted {
+    color: hsl(var(--muted-foreground));
+    line-height: 1.6;
+  }
+}
+
+@layer components {
+  .maya-card {
+    @apply bg-card rounded-lg shadow-md border border-border transition-all duration-300 hover:shadow-lg backdrop-blur-sm;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  }
+
+  .maya-card:hover {
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  }
+
+  /* Mejor contraste en modo oscuro para las cards */
+  .dark .maya-card {
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -1px rgba(0, 0, 0, 0.2);
+  }
+
+  .dark .maya-card:hover {
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.4), 0 4px 6px -2px rgba(0, 0, 0, 0.3);
+  }
+
+  .maya-button {
+    @apply px-4 py-2 rounded-md font-medium transition-all duration-200 font-poppins;
+  }
+
+  .maya-button-primary {
+    @apply maya-button bg-primary text-primary-foreground hover:bg-primary/90 hover:scale-105 active:scale-95 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 shadow-lg;
+  }
+
+  .maya-input {
+    @apply block w-full rounded-md border-input bg-background shadow-sm focus:border-ring focus:ring-ring transition-all duration-200 focus:scale-105 font-poppins;
+  }
+
+  /* Navbar mejorado con mejor contraste */
+  .navbar-title {
+    @apply font-playfair font-bold text-xl tracking-tight;
+    color: hsl(var(--foreground));
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+  }
+
+  .navbar-subtitle {
+    @apply font-poppins text-sm font-medium;
+    color: hsl(var(--muted-foreground));
+  }
+
+  /* Títulos de páginas principales */
+  .page-title {
+    @apply font-playfair font-bold text-3xl tracking-tight;
+    color: hsl(var(--foreground));
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  }
+
+  .page-subtitle {
+    @apply font-poppins text-lg font-normal;
+    color: hsl(var(--muted-foreground));
+  }
+
+  /* Títulos de secciones */
+  .section-title {
+    @apply font-playfair font-semibold text-xl tracking-tight;
+    color: hsl(var(--foreground));
+  }
+
+  .section-subtitle {
+    @apply font-poppins text-base font-medium;
+    color: hsl(var(--muted-foreground));
+  }
+
+  /* Contraste mejorado para contenido */
+  .content-text {
+    @apply text-foreground/90;
+  }
+
+  .content-text-muted {
+    @apply text-muted-foreground/80;
+  }
+
+  /* Tipografía especializada */
+  .font-poppins {
+    font-family: 'Poppins', sans-serif;
+  }
+
+  .font-playfair {
+    font-family: 'Playfair Display', serif;
+  }
+
+  /* Layout estandarizado para todas las vistas */
+  .maya-container {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6;
+  }
+
+  .maya-container-narrow {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6;
+  }
+
+  .maya-container-wide {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6;
+  }
+
+  /* Grid responsivo optimizado */
+  .maya-grid-main {
+    @apply grid grid-cols-1 lg:grid-cols-3 xl:grid-cols-5 gap-6;
+  }
+
+  .maya-grid-sidebar {
+    @apply grid grid-cols-1 md:grid-cols-2 lg:grid-cols-1 gap-6;
+  }
+
+  .maya-grid-cards {
+    @apply grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-6;
+  }
+
+  .maya-grid-compact {
+    @apply grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 2xl:grid-cols-8 gap-4;
+  }
+
+  .maya-grid-features {
+    @apply grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6;
+  }
+
+  /* Áreas de contenido optimizadas para escritorio */
+  .maya-main-content {
+    @apply lg:col-span-2 xl:col-span-3 space-y-6;
+  }
+
+  .maya-sidebar-content {
+    @apply lg:col-span-1 xl:col-span-1 space-y-6;
+  }
+
+  /* Layout de dos columnas mejorado */
+  .maya-two-column {
+    @apply grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-5 gap-6;
+  }
+
+  .maya-two-column-main {
+    @apply lg:col-span-1 xl:col-span-3;
+  }
+
+  .maya-two-column-sidebar {
+    @apply lg:col-span-1 xl:col-span-2;
+  }
+}
+
+@layer utilities {
+
+  /* Maya-inspired animations */
+  .maya-fade-in {
+    animation: mayaFadeIn 0.6s ease-out forwards;
+  }
+
+  .maya-slide-up {
+    animation: mayaSlideUp 0.8s ease-out forwards;
+  }
+
+  .maya-glow {
+    animation: mayaGlow 2s ease-in-out infinite alternate;
+  }
+
+  .maya-pulse {
+    animation: mayaPulse 1.5s ease-in-out infinite;
+  }
+
+  .maya-wheel-rotate {
+    animation: mayaWheelRotate 60s linear infinite;
+  }
+
+  /* Sacred geometry inspired transitions */
+  .sacred-transition {
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .energy-flow {
+    background: linear-gradient(-45deg, #dc2626, #f59e0b, #059669, #1f2937);
+    background-size: 400% 400%;
+    animation: energyFlow 8s ease infinite;
+  }
+}
+
+@keyframes mayaFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.95);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes mayaSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes mayaGlow {
+  from {
+    box-shadow: 0 0 5px rgba(220, 38, 38, 0.2);
+  }
+
+  to {
+    box-shadow: 0 0 20px rgba(220, 38, 38, 0.4), 0 0 30px rgba(220, 38, 38, 0.2);
+  }
+}
+
+@keyframes mayaPulse {
+
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+
+  50% {
+    transform: scale(1.05);
+    opacity: 0.8;
+  }
+}
+
+@keyframes mayaWheelRotate {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes energyFlow {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* Navigation transitions */
+nav button {
+  @apply transition-all duration-300 ease-out;
+}
+
+
+
+/* Page transitions */
+main>* {
+  @apply maya-fade-in;
+}
+
+/* Staggered animations for cards */
+.maya-card:nth-child(1) {
+  animation-delay: 0.1s;
+}
+
+.maya-card:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.maya-card:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+.maya-card:nth-child(4) {
+  animation-delay: 0.4s;
+}
+
+.maya-card:nth-child(5) {
+  animation-delay: 0.5s;
+}
+
+/* Hover effects for interactive elements */
+.interactive-element {
+  @apply transition-all duration-300 ease-out hover:scale-105 hover:shadow-lg;
+}
+
+/* Loading spinner with Maya colors */
+.maya-spinner {
+  border: 3px solid hsl(var(--muted));
+  border-top: 3px solid #dc2626;
+  border-right: 3px solid #f59e0b;
+  border-bottom: 3px solid #059669;
+  border-left: 3px solid hsl(var(--foreground));
+  border-radius: 50%;
+  animation: mayaSpinner 1s linear infinite;
+}
+
+@keyframes mayaSpinner {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* Sacred number patterns */
+.sacred-grid {
+  display: grid;
+  grid-template-columns: repeat(13, 1fr);
+  gap: 2px;
+}
+
+.sacred-grid-20 {
+  display: grid;
+  grid-template-columns: repeat(20, 1fr);
+  gap: 2px;
+}
+
+/* Responsive hiding with smooth transitions */
+@media (max-width: 768px) {
+  .maya-card {
+    @apply mx-2;
+  }
+
+  nav {
+    @apply backdrop-blur-md;
+  }
+}
+
+/* Focus styles for accessibility con mejor contraste */
+*:focus {
+  @apply outline-none ring-2 ring-ring ring-offset-2;
+}
+
+/* Mejoras adicionales para modo oscuro */
+.dark {
+  /* Mejor contraste para texto en modo oscuro */
+  --tw-prose-body: hsl(var(--foreground));
+  --tw-prose-headings: hsl(var(--foreground));
+  --tw-prose-lead: hsl(var(--muted-foreground));
+  --tw-prose-links: hsl(var(--primary));
+  --tw-prose-bold: hsl(var(--foreground));
+  --tw-prose-counters: hsl(var(--muted-foreground));
+  --tw-prose-bullets: hsl(var(--muted-foreground));
+  --tw-prose-hr: hsl(var(--border));
+  --tw-prose-quotes: hsl(var(--foreground));
+  --tw-prose-quote-borders: hsl(var(--border));
+  --tw-prose-captions: hsl(var(--muted-foreground));
+  --tw-prose-code: hsl(var(--foreground));
+  --tw-prose-pre-code: hsl(var(--foreground));
+  --tw-prose-pre-bg: hsl(var(--muted));
+  --tw-prose-th-borders: hsl(var(--border));
+  --tw-prose-td-borders: hsl(var(--border));
+}
+
+/* Texto con mejor contraste en modo oscuro */
+.dark .text-gray-900 {
+  color: hsl(var(--foreground)) !important;
+}
+
+.dark .text-gray-700 {
+  color: hsl(var(--foreground) / 0.9) !important;
+}
+
+.dark .text-gray-600 {
+  color: hsl(var(--muted-foreground)) !important;
+}
+
+.dark .text-gray-500 {
+  color: hsl(var(--muted-foreground) / 0.8) !important;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-muted;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-border rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-ring;
+}

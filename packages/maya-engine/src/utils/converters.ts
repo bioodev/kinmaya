@@ -29,15 +29,24 @@ export function normalizeDate(input: DateInput): Date {
   }
 
   if (typeof input === 'number') {
-    // Assume large numbers are Julian Day Numbers, smaller ones are timestamps
-    if (input > 2000000) {
-      // Treat as Julian Day Number
-      return julianDayToDate(input);
-    } else {
-      // Treat as timestamp
+    // Distinguish between timestamps and Julian Day Numbers
+    // Timestamps are much larger (milliseconds since 1970)
+    // JDN are typically in the range 1,000,000 to 3,000,000 for historical dates
+    if (input > 10000000) {
+      // Treat as timestamp (milliseconds since epoch)
       const date = new Date(input);
       if (isNaN(date.getTime())) {
         throw new Error(`Invalid timestamp: ${input}`);
+      }
+      return date;
+    } else if (input > 1000000) {
+      // Treat as Julian Day Number
+      return julianDayToDate(input);
+    } else {
+      // Small numbers could be either - assume timestamp for now
+      const date = new Date(input);
+      if (isNaN(date.getTime())) {
+        throw new Error(`Invalid number input: ${input}`);
       }
       return date;
     }
@@ -60,34 +69,22 @@ export function dateToJulianDay(date: Date): number {
 }
 
 /**
- * Convert year, month, day to Julian Day Number
+ * Convert year, month, day to Julian Day Number using Fliegel-van Flandern algorithm
  * @param year - Full year (e.g., 2024, -3113 for 3114 BCE)
  * @param month - Month (1-12)
  * @param day - Day of month (1-31)
  * @returns Julian Day Number
  */
 export function gregorianToJulianDay(year: number, month: number, day: number): number {
-  // Handle years before 1 CE (astronomical year numbering)
-  let y = year;
-  let m = month;
+  // Fliegel-van Flandern algorithm for Gregorian calendar
+  // Works for proleptic Gregorian calendar and astronomical year numbering
 
-  // Adjust for January and February being treated as months 13 and 14 of the previous year
-  if (month <= 2) {
-    y = year - 1;
-    m = month + 12;
-  }
+  let a = Math.floor((14 - month) / 12);
+  let y = year + 4800 - a;
+  let m = month + 12 * a - 3;
 
-  // Determine if we're in the Gregorian calendar period
-  let a = 0;
-  if (year > 1582 || (year === 1582 && month > 10) || (year === 1582 && month === 10 && day >= 15)) {
-    a = Math.floor(y / 100);
-    a = 2 - a + Math.floor(a / 4);
-  }
-
-  // Calculate Julian Day Number
-  const jdn = Math.floor(365.25 * (y + 4716)) + 
-              Math.floor(30.6001 * (m + 1)) + 
-              day + a - 1524;
+  // Gregorian calendar adjustment
+  let jdn = day + Math.floor((153 * m + 2) / 5) + 365 * y + Math.floor(y / 4) - Math.floor(y / 100) + Math.floor(y / 400) - 32045;
 
   return jdn;
 }

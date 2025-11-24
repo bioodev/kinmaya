@@ -178,7 +178,7 @@ export function validateHaabDate(day: number, month: HaabMonthName): boolean {
  * @param daysSinceCorrelation - Reference day
  * @returns Information about the year bearer
  */
-export function calculateYearBearer(daysSinceCorrelation: number): {
+export function calculateHaabYearBearer(daysSinceCorrelation: number): {
   nahual: string;
   tone: number;
   isYearBearer: boolean;

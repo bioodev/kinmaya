@@ -1,0 +1,54 @@
+{
+  "academic_terms": {
+    "gmt_correlation": "GMT Correlation",
+    "julian_day_number": "Julian Day Number",
+    "fliegel_van_flandern": "Fliegel-van Flandern Algorithm",
+    "creation_date": "Creation Date",
+    "end_of_cycle": "End of Cycle",
+    "canonical_vector": "Canonical Vector",
+    "vigesimal_system": "Vigesimal System",
+    "modular_arithmetic": "Modular Arithmetic"
+  },
+  "engine_operations": {
+    "date_conversion": "Date Conversion",
+    "calculation_engine": "Calculation Engine",
+    "cache_enabled": "Cache Enabled",
+    "optimization": "Optimization",
+    "validation": "Validation",
+    "precision": "Precision",
+    "algorithm": "Algorithm",
+    "computation": "Computation"
+  },
+  "maya_concepts": {
+    "sacred_calendar": "Sacred Calendar",
+    "solar_calendar": "Solar Calendar",
+    "ceremonial_count": "Ceremonial Count",
+    "daykeeper": "Ajq'ij",
+    "spiritual_guide": "Spiritual Guide",
+    "energy_pattern": "Energy Pattern",
+    "cosmic_order": "Cosmic Order",
+    "temporal_cycle": "Temporal Cycle"
+  },
+  "calculation_states": {
+    "initializing": "Initializing",
+    "processing": "Processing",
+    "validating": "Validating",
+    "completed": "Completed",
+    "cached": "Cached",
+    "optimized": "Optimized"
+  },
+  "errors": {
+    "invalid_date": "Invalid date",
+    "calculation_failed": "Calculation failed",
+    "out_of_range": "Out of range",
+    "precision_error": "Precision error",
+    "correlation_mismatch": "Correlation mismatch"
+  },
+  "results": {
+    "exact_match": "Exact match",
+    "approximation": "Approximation",
+    "validated": "Validated",
+    "academic_standard": "Academic standard",
+    "culturally_accurate": "Culturally accurate"
+  }
+}

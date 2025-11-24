@@ -13,11 +13,10 @@ export * from './core/constants.js';
 export * from './utils/converters.js';
 
 // Export calculation modules
-export * from './calculations/tzolkin.js';
-export * from './calculations/haab.js';
+export * from './calculations/index.js';
 
-// Export main engine class (to be implemented)
-// export { MayaEngine } from './core/MayaEngine.js';
+// Export main engine class
+export { MayaEngine, createMayaEngine, createOptimizedMayaEngine } from './core/MayaEngine.js';
 
 /**
  * Version information

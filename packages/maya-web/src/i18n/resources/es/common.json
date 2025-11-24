@@ -1,0 +1,82 @@
+{
+  "navigation": {
+    "dailySync": "Sincronización Diaria",
+    "calculator": "Calculadora",
+    "advanced": "Avanzado",
+    "natalChart": "Carta Natal",
+    "compatibility": "Compatibilidad",
+    "aiGuide": "Guía IA",
+    "profiles": "Perfiles",
+    "dreamspell": "Dreamspell ⚠️"
+  },
+  "buttons": {
+    "calculate": "Calcular",
+    "save": "Guardar",
+    "cancel": "Cancelar",
+    "edit": "Editar",
+    "delete": "Eliminar",
+    "back": "Atrás",
+    "next": "Siguiente",
+    "previous": "Anterior",
+    "reset": "Reiniciar",
+    "export": "Exportar",
+    "import": "Importar",
+    "refresh": "Actualizar",
+    "retry": "Reintentar",
+    "close": "Cerrar",
+    "confirm": "Confirmar",
+    "submit": "Enviar",
+    "clear": "Limpiar",
+    "copy": "Copiar",
+    "download": "Descargar"
+  },
+  "actions": {
+    "loading": "Cargando...",
+    "saving": "Guardando...",
+    "calculating": "Calculando...",
+    "processing": "Procesando...",
+    "searching": "Buscando...",
+    "uploading": "Subiendo...",
+    "downloading": "Descargando...",
+    "connecting": "Conectando...",
+    "synchronizing": "Sincronizando..."
+  },
+  "status": {
+    "success": "Éxito",
+    "error": "Error",
+    "warning": "Advertencia",
+    "info": "Información",
+    "pending": "Pendiente",
+    "completed": "Completado",
+    "failed": "Falló",
+    "ready": "Listo",
+    "active": "Activo",
+    "inactive": "Inactivo"
+  },
+  "time": {
+    "today": "Hoy",
+    "yesterday": "Ayer",
+    "tomorrow": "Mañana",
+    "now": "Ahora",
+    "ago": "hace",
+    "from_now": "en",
+    "days": "días",
+    "hours": "horas",
+    "minutes": "minutos",
+    "seconds": "segundos"
+  },
+  "forms": {
+    "required": "Requerido",
+    "optional": "Opcional",
+    "invalid": "Inválido",
+    "valid": "Válido",
+    "email": "Correo electrónico",
+    "password": "Contraseña",
+    "name": "Nombre",
+    "date": "Fecha",
+    "time": "Hora",
+    "search": "Buscar",
+    "filter": "Filtrar",
+    "sort": "Ordenar"
+  }
+}

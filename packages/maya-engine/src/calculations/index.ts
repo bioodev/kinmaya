@@ -9,7 +9,11 @@ export * from './tzolkin.js';
 // Haab calculations
 export * from './haab.js';
 
-// Additional calculation modules will be added here
-// export * from './longcount.js';
-// export * from './calendar-round.js';
-// export * from './lords-of-night.js';
+// Long Count calculations
+export * from './longcount.js';
+
+// Calendar Round calculations
+export * from './calendar-round.js';
+
+// Lords of Night calculations
+export * from './lords-of-night.js';

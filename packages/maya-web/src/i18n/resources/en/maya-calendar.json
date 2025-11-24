@@ -1,0 +1,113 @@
+{
+  "calendar_systems": {
+    "tzolkin": "Tzolk'in",
+    "haab": "Haab",
+    "long_count": "Long Count",
+    "calendar_round": "Calendar Round",
+    "lords_of_night": "Lords of Night"
+  },
+  "tzolkin": {
+    "day": "day",
+    "tone": "tone",
+    "nahual": "nahual",
+    "sacred_count": "sacred count",
+    "day_in_cycle": "day in cycle",
+    "solar_seal": "solar seal",
+    "galactic_tone": "galactic tone"
+  },
+  "haab": {
+    "month": "month",
+    "day_of_month": "day of month",
+    "solar_calendar": "solar calendar",
+    "wayeb": "Wayeb"
+  },
+  "long_count": {
+    "baktun": "baktun",
+    "katun": "katun",
+    "tun": "tun",
+    "winal": "winal",
+    "kin": "k'in",
+    "creation_date": "creation date",
+    "maya_era": "Maya era"
+  },
+  "nahuales": {
+    "imix": "Imix'",
+    "ik": "Ik'",
+    "akbal": "Ak'b'al",
+    "kan": "K'an",
+    "chikchan": "Chikchan",
+    "kimi": "Kimi",
+    "manik": "Manik'",
+    "lamat": "Lamat",
+    "muluk": "Muluk",
+    "ok": "Ok",
+    "chuen": "Chuwen",
+    "eb": "Eb'",
+    "ben": "B'en",
+    "ix": "Ix",
+    "men": "Men",
+    "kib": "K'ib'",
+    "kaban": "Kab'an",
+    "etznab": "Etz'nab'",
+    "kawak": "Kawak",
+    "ajaw": "Ajaw"
+  },
+  "tones": {
+    "1": "Hun",
+    "2": "Ka'",
+    "3": "Ox",
+    "4": "Kan",
+    "5": "Ho'",
+    "6": "Wak",
+    "7": "Wuk",
+    "8": "Waxak",
+    "9": "B'olon",
+    "10": "Lajun",
+    "11": "Junlajun",
+    "12": "Kab'lajun",
+    "13": "Oxlajun"
+  },
+  "colors": {
+    "red": "red",
+    "white": "white",
+    "blue": "blue",
+    "yellow": "yellow"
+  },
+  "directions": {
+    "east": "east",
+    "west": "west",
+    "north": "north",
+    "south": "south"
+  },
+  "haab_months": {
+    "pop": "Pop",
+    "wo": "Wo'",
+    "sip": "Sip",
+    "sotz": "Sotz'",
+    "sek": "Sek",
+    "xul": "Xul",
+    "yaxkin": "Yaxk'in",
+    "mol": "Mol",
+    "chen": "Ch'en",
+    "yax": "Yax",
+    "sak": "Sak",
+    "keh": "Keh",
+    "mak": "Mak",
+    "kankin": "K'ank'in",
+    "muan": "Muwan",
+    "pax": "Pax",
+    "kayab": "K'ayab'",
+    "kumku": "Kumk'u",
+    "wayeb": "Wayeb'"
+  },
+  "calculations": {
+    "birth_date": "birth date",
+    "maya_date": "Maya date",
+    "gregorian_date": "Gregorian date",
+    "correlation": "correlation",
+    "julian_day_number": "Julian Day Number",
+    "days_elapsed": "days elapsed",
+    "calculation_result": "calculation result",
+    "conversion": "conversion"
+  }
+}

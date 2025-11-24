@@ -1,0 +1,54 @@
+{
+  "academic_terms": {
+    "gmt_correlation": "Correlación GMT",
+    "julian_day_number": "Número de Día Juliano",
+    "fliegel_van_flandern": "Algoritmo Fliegel-van Flandern",
+    "creation_date": "Fecha de Creación",
+    "end_of_cycle": "Fin de Ciclo",
+    "canonical_vector": "Vector Canónico",
+    "vigesimal_system": "Sistema Vigesimal",
+    "modular_arithmetic": "Aritmética Modular"
+  },
+  "engine_operations": {
+    "date_conversion": "Conversión de Fecha",
+    "calculation_engine": "Motor de Cálculo",
+    "cache_enabled": "Caché Habilitado",
+    "optimization": "Optimización",
+    "validation": "Validación",
+    "precision": "Precisión",
+    "algorithm": "Algoritmo",
+    "computation": "Cómputo"
+  },
+  "maya_concepts": {
+    "sacred_calendar": "Calendario Sagrado",
+    "solar_calendar": "Calendario Solar",
+    "ceremonial_count": "Cuenta Ceremonial",
+    "daykeeper": "Ajq'ij",
+    "spiritual_guide": "Guía Espiritual",
+    "energy_pattern": "Patrón Energético",
+    "cosmic_order": "Orden Cósmico",
+    "temporal_cycle": "Ciclo Temporal"
+  },
+  "calculation_states": {
+    "initializing": "Inicializando",
+    "processing": "Procesando",
+    "validating": "Validando",
+    "completed": "Completado",
+    "cached": "En Caché",
+    "optimized": "Optimizado"
+  },
+  "errors": {
+    "invalid_date": "Fecha inválida",
+    "calculation_failed": "Cálculo falló",
+    "out_of_range": "Fuera de rango",
+    "precision_error": "Error de precisión",
+    "correlation_mismatch": "Desajuste de correlación"
+  },
+  "results": {
+    "exact_match": "Coincidencia exacta",
+    "approximation": "Aproximación",
+    "validated": "Validado",
+    "academic_standard": "Estándar académico",
+    "culturally_accurate": "Culturalmente preciso"
+  }
+}
