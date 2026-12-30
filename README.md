@@ -10,7 +10,7 @@ un motor de cálculo en TypeScript sin dependencias.
 ![React 18 + Vite](https://img.shields.io/badge/React%2018-Vite%205-61DAFB)
 ![pnpm workspaces](https://img.shields.io/badge/pnpm-workspaces-F69220)
 
-**Demo:** <!-- DEMO -->
+**Demo:** https://kinmaya.netlify.app
 
 ## Capturas
 
