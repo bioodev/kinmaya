@@ -15,12 +15,10 @@ Motor de cálculo Maya puro en TypeScript que implementa algoritmos precisos bas
 
 ## 📦 Instalación
 
-```bash
-npm install @kinmaya/maya-engine
-# o
-pnpm add @kinmaya/maya-engine
-# o
-yarn add @kinmaya/maya-engine
+El paquete no está publicado en npm. Se usa dentro del monorepo como dependencia de workspace:
+
+```json
+"dependencies": { "@kinmaya/maya-engine": "workspace:*" }
 ```
 
 ## 🚀 Uso Básico

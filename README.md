@@ -1,254 +1,151 @@
-# Kinmaya - Maya Calendar Application
+# Kinmaya
 
-> **Aplicación de calendario maya académicamente validada con cálculos precisos y sensibilidad cultural**
+Kinmaya calcula fechas del calendario maya (Tzolk'in, Haab', Cuenta Larga, Rueda Calendárica y
+Señores de la Noche) con la correlación GMT 584283, y las muestra en una app web en español, inglés
+y kaqchikel. Es para quien quiere explorar el calendario maya desde el navegador y para quien busca
+un motor de cálculo en TypeScript sin dependencias.
 
-Kinmaya es un proyecto que proporciona cálculos precisos del calendario maya basados en la correlación GMT 584283 y validados contra estándares académicos internacionales. Combina un motor de cálculo TypeScript puro con una aplicación web React y capacidades de IA para ofrecer interpretaciones culturalmente sensibles.
+![Licencia MIT](https://img.shields.io/badge/licencia-MIT-blue)
+![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6)
+![React 18 + Vite](https://img.shields.io/badge/React%2018-Vite%205-61DAFB)
+![pnpm workspaces](https://img.shields.io/badge/pnpm-workspaces-F69220)
 
-## 🎯 Características Principales
+**Demo:** <!-- DEMO -->
 
-- **📊 Precisión Académica**: Algoritmos validados contra vectores de prueba canónicos
-- **🔢 GMT Correlation 584283**: Estándar académico internacional implementado
-- **🧮 Algoritmo Fliegel-van Flandern**: JDN calculations matemáticamente precisas
-- **🌍 Culturalmente Sensible**: Respeta las tradiciones maya contemporáneas
-- **🚀 Performance**: Motor optimizado con caching opcional
-- **✅ Tests Canónicos**: 46 tests unitarios con 100% pass rate
+## Capturas
 
-## 📋 Validación Académica
+![Vista del día: energía del día, semana siguiente y días portal](docs/img/vista-del-dia.png)
 
-El motor ha sido validado contra vectores de prueba canónicos:
+![Explorador: Tzolk'in, Haab' y Cuenta Larga de una fecha](docs/img/explorador-fecha.png)
 
-| Fecha | Long Count | Tzolk'in | Haab | Estado |
-|-------|------------|----------|------|--------|
-| 3114 BCE (Creación) | 0.0.0.0.0 | 4 Ajaw | 8 Kumk'u | ✅ |
-| 2012-12-21 (Fin 13º Baktun) | 13.0.0.0.0 | 4 Ajaw | 3 K'ank'in | ✅ |
+## Qué hace
 
-## 🏗️ Arquitectura
+- **Motor de cálculo** (`packages/maya-engine`): convierte una fecha gregoriana a día juliano
+  (algoritmo de Fliegel y van Flandern) y de ahí a Tzolk'in, Haab', Cuenta Larga, Rueda Calendárica
+  y Señores de la Noche (G1 a G9). Usa la correlación GMT 584283 y una caché opcional.
+- **App web** (`packages/maya-web`), con estas vistas:
+  - Sincronización diaria: el día de hoy, la fase lunar, la semana siguiente y próximos días portal.
+  - Explorador: los tres calendarios para la fecha elegida.
+  - Avanzado: kin guía, análogo, antípoda y oculto, conceptos de uso contemporáneo.
+  - Carta natal y compatibilidad entre dos fechas.
+  - Guía IA: un chat que responde con textos de plantilla (ver Límites).
+  - Perfiles guardados en el navegador (IndexedDB).
+  - Dreamspell: calculadora aparte, con aviso de que es un sistema moderno de José Argüelles y no el
+    calendario maya.
+- **Idiomas**: español e inglés completos; nombres de los días en kaqchikel.
 
-### Monorepo Structure
+Validación del motor con fechas de referencia (están en las pruebas):
 
-```
-kinmaya/
-├── packages/
-│   ├── maya-engine/          # Motor de cálculo TypeScript puro
-│   │   ├── src/
-│   │   │   ├── calculations/ # Algoritmos Tzolk'in, Haab, Long Count
-│   │   │   ├── core/        # Clase principal MayaEngine
-│   │   │   ├── types/       # Interfaces TypeScript
-│   │   │   └── utils/       # Utilidades de conversión de fechas
-│   │   └── tests/           # Tests con Vitest (46 tests, 100% pass)
-│   └── maya-web/            # Aplicación React
-│       ├── src/
-│       │   ├── components/  # Componentes React
-│       │   ├── lib/        # Cliente IA, base de datos
-│       │   └── hooks/      # React hooks
-└── docs/                    # Documentación organizada
-    ├── planning/           # Planes de desarrollo
-    ├── technical/          # Documentación técnica
-    ├── i18n/              # Internacionalización
-    ├── cultural/          # Guías culturales
-    └── references/        # Referencias académicas
-```
+| Fecha | Cuenta Larga | Tzolk'in | Haab' |
+|---|---|---|---|
+| 11-ago-3114 a. C. (creación) | 0.0.0.0.0 | 4 Ajaw | 8 Kumk'u |
+| 21-dic-2012 | 13.0.0.0.0 | 4 Ajaw | 3 K'ank'in |
 
-### Tech Stack
+## Arquitectura
 
-- **Motor**: TypeScript puro, sin dependencias
-- **Web**: React 18 + Vite + TypeScript
-- **UI**: Radix UI + Tailwind CSS
-- **IA**: Anthropic SDK para interpretaciones
-- **Tests**: Vitest con cobertura completa
-- **Package Manager**: pnpm (workspaces)
+![Diagrama de arquitectura de Kinmaya](docs/img/arquitectura.svg)
 
-## 🚀 Quick Start
+El diagrama se genera con [Trama](https://github.com/bioodev/trama) desde [docs/arquitectura.trama](docs/arquitectura.trama).
 
-### Requisitos Previos
+La app es estática: todo corre en el navegador y no hay servidor. La web importa el motor ya
+compilado (`packages/maya-engine/dist`). Más detalle en [docs/architecture.md](docs/architecture.md).
 
-- Node.js >= 18.0.0
-- pnpm >= 8.0.0
+## Requisitos
 
-### Instalación
+- Node.js 18 o superior (Netlify usa Node 20).
+- pnpm 8 (el repo fija `pnpm@8.15.1`).
+
+## Instalación y uso
 
 ```bash
-# Clonar repositorio
-git clone https://github.com/kinmaya/kinmaya.git
-cd kinmaya
-
-# Instalar dependencias
 pnpm install
+pnpm engine:build      # compila el motor; la web lo necesita en dist/
+pnpm web:dev           # app en http://localhost:3000
 ```
 
-### Desarrollo
+Build de producción de la web (compila antes el motor):
 
 ```bash
-# Iniciar todo en desarrollo (engine + web)
-pnpm dev
-
-# Solo Maya Engine (watch mode)
-pnpm engine:dev
-
-# Solo Web App (Vite dev server en http://localhost:5173)
-pnpm web:dev
+pnpm --filter "@kinmaya/maya-web..." build    # salida en packages/maya-web/dist
+pnpm web:preview
 ```
 
-### Build Producción
+Uso del motor desde código:
+
+```ts
+import { MayaEngine } from '@kinmaya/maya-engine'
+
+const engine = new MayaEngine({ enableCache: true })
+const { result } = engine.calculateMayaDate(new Date(2012, 11, 21))
+result.longCount.formatted        // "13.0.0.0.0"
+result.tzolkin.tone               // 4
+result.tzolkin.nahual             // "AJAW"
+```
+
+### Despliegue en Netlify
+
+`netlify.toml` en la raíz instala con pnpm, construye la web con sus dependencias del workspace y
+publica `packages/maya-web/dist`. Incluye la regla de SPA para servir `index.html` en cualquier ruta.
+
+## Configuración
+
+No hace falta ninguna variable de entorno ni clave de API. La Guía IA funciona en modo simulado
+(`mockMode: true` en `packages/maya-web/src/lib/ai-client.ts`) y no llama a ningún servicio.
+
+## Estructura
+
+```
+packages/
+  maya-engine/    motor de cálculo (TypeScript, sin dependencias)
+    src/          calculations/, core/, types/, utils/
+    tests/unit/   pruebas con Vitest
+  maya-web/       app React + Vite + Tailwind + Radix UI
+    src/          components/, lib/, hooks/, i18n/
+    public/       favicon (las imágenes PNG/GIF no se versionan, ver Licencia)
+docs/             documentación (índice en docs/README.md)
+netlify.toml      build y publicación en Netlify
+```
+
+## Pruebas
 
 ```bash
-# Build todos los packages
-pnpm build
-
-# Build específico
-pnpm engine:build  # Maya Engine
-pnpm web:build     # Web Application
+pnpm test                                   # 46 pruebas del motor, 2 archivos
+pnpm --filter @kinmaya/maya-engine test:coverage
 ```
 
-### Testing
+La app web no tiene pruebas automáticas.
 
-```bash
-# Ejecutar todos los tests
-pnpm test
+## Límites
 
-# Tests del engine con cobertura
-pnpm engine:test
+- Proyecto personal en desarrollo (versión 0.1.0, sin publicar en npm).
+- La Guía IA no llama a ningún modelo: devuelve textos de plantilla. La dependencia del SDK de IA
+  está instalada pero sin usar. Si se conecta un modelo, la clave no debe ir en una variable
+  `VITE_*` (quedaría en el bundle público); debe pasar por una función serverless o la debe poner
+  cada usuario en su navegador.
+- El "Kin N" que muestran Explorador y Sincronización diaria es la posición del día contada desde
+  4 Ajaw (`tzolkin.dayInCycle` del motor), no la numeración habitual que empieza en 1 Imix. El tono
+  y el nahual sí son correctos. La vista Avanzado usa la numeración habitual.
+- `pnpm type-check` de la web reporta 34 errores de variables sin usar. El build usa `vite build` sin
+  `tsc` para no bloquearse.
+- `pnpm lint` falla: el motor no encuentra el binario de ESLint y la configuración raíz extiende
+  `@typescript-eslint/recommended` con un nombre que ESLint no resuelve.
+- Las interpretaciones (tonos, nahuales, guía/análogo/antípoda/oculto) son de uso contemporáneo y
+  no pasaron revisión de guías espirituales ni de comunidades mayas. La traducción al kaqchikel
+  cubre solo nombres y textos comunes.
+- El bundle de la web pesa unos 630 kB (sin dividir en partes).
 
-# Tests en modo watch
-pnpm --filter maya-engine test
+## Autoría
 
-# Coverage report
-pnpm --filter maya-engine test:coverage
-```
+Enrique Fernández Mora ([@bioodev](https://github.com/bioodev)). Construido con agentes de IA.
 
-## 📦 Packages
+## Licencia
 
-### @kinmaya/maya-engine
+MIT, ver [LICENSE](LICENSE).
 
-Motor de cálculo Maya puro en TypeScript con cero dependencias:
+Los íconos SVG de nahuales y tonos de `packages/maya-web/src/components/icons/nahuales-svg/` se
+adaptaron de [MiguelYax/mayan-calendar](https://github.com/MiguelYax/mayan-calendar)
+(MIT, Copyright (c) 2021 Miguel Yax); su licencia está en esa carpeta.
 
-```typescript
-import { MayaEngine } from '@kinmaya/maya-engine';
-
-const engine = new MayaEngine();
-const result = engine.calculateMayaDate(new Date(2024, 0, 1));
-
-console.log(result.result.tzolkin);     // { tone: 8, nahual: 'MULUC' }
-console.log(result.result.haab);        // { day: 7, month: 'CHEN' }
-console.log(result.result.longCount);   // { baktun: 13, katun: 0, ... }
-```
-
-**[Ver documentación completa →](./packages/maya-engine/README.md)**
-
-### maya-web
-
-Aplicación web React con:
-- ✨ Calculadora de fechas maya
-- 🤖 Chat IA para interpretaciones culturales
-- 📊 Visualizaciones interactivas
-- 💾 Almacenamiento local con IndexedDB
-- 🌓 Modo oscuro/claro
-
-**[Ver documentación →](./packages/maya-web/README.md)**
-
-## 🧪 Tests y Validación
-
-### Cobertura de Tests
-
-- **46 tests unitarios** (100% pass rate)
-- **Tests canónicos** contra vectores académicos
-- **Validación de rangos** para todos los cálculos
-- **Tests de regresión** para algoritmos críticos
-- **Cobertura mínima**: 80% (branches, functions, lines, statements)
-
-### Algoritmos Validados
-
-- ✅ **JDN Conversion**: Fliegel-van Flandern algorithm
-- ✅ **GMT Correlation**: 584283 (Goodman-Martínez-Thompson)
-- ✅ **Tzolk'in**: Módulo 260 con ajustes precisos
-- ✅ **Haab**: Sistema 365 días con Wayeb
-- ✅ **Long Count**: Sistema vigesimal con excepción tun
-- ✅ **Lords of Night**: Ciclo de 9 días (G1-G9)
-
-## 📚 Documentación
-
-### Documentación Técnica
-- [Maya Engine API](./packages/maya-engine/README.md) - Referencia completa de la API
-- [Documentación Técnica](./docs/technical/maya-engine-docs.md) - Detalles de implementación
-- [Advanced Review](./docs/technical/advanced-review.md) - Validación académica completa
-- [CHANGELOG](./docs/technical/CHANGELOG.md) - Historial de versiones
-
-### Guías Culturales
-- [Guía del Calendario Maya](./docs/cultural/guia-completa-calendario-maya.md) - Fundamentos teóricos
-
-### Internacionalización
-- [Plan i18n](./docs/i18n/plan-i18n.md) - Estrategia de internacionalización
-- [Términos Técnicos](./docs/i18n/i18n-technical-terms.md) - Glosario académico
-- [Guías Culturales](./docs/i18n/i18n-cultural-guidelines.md) - Respeto cultural en traducciones
-- [Testing Strategy](./docs/i18n/i18n-testing-strategy.md) - Framework de testing i18n
-
-### Planificación
-- [Plan Base](./docs/planning/plan-base.md) - Plan maestro del proyecto
-- [Maya Engine Plan](./docs/planning/maya-engine-plan.md) - Roadmap del motor
-
-## 🔬 Estándares Académicos
-
-Este proyecto sigue estándares académicos rigurosos:
-
-- **GMT Correlation 584283**: Estándar internacional validado
-- **Algoritmos verificados**: Contra fuentes académicas peer-reviewed
-- **Tests canónicos**: Vectores de prueba de fechas históricas clave
-- **Referencias primarias**: Citas a instituciones reconocidas
-
-### Referencias Académicas
-
-- Smithsonian National Museum of American Indian
-- Universidad de St. Andrews (Maya Studies)
-- US Naval Observatory (Algoritmos astronómicos)
-- Academia de Lenguas Mayas de Guatemala (ALMG)
-
-## 🤝 Consideraciones Culturales
-
-Este proyecto respeta y honra:
-
-- ✅ **Tradiciones maya contemporáneas**
-- ✅ **Derechos de propiedad intelectual** de comunidades maya
-- ✅ **Distinción clara** entre conocimiento tradicional y adaptaciones modernas
-- ✅ **Fuentes académicas** validadas por instituciones reconocidas
-- ✅ **Terminología respetuosa** validada por ALMG
-
-## 🛠️ Comandos Útiles
-
-```bash
-# Desarrollo
-pnpm dev                    # Todo en desarrollo
-pnpm web:dev                # Solo web app
-
-# Build
-pnpm build                  # Build todo
-pnpm engine:build           # Solo engine
-
-# Testing
-pnpm test                   # Todos los tests
-pnpm engine:test            # Tests del engine
-
-# Calidad de código
-pnpm lint                   # Lint todo
-pnpm lint:fix               # Fix automático
-pnpm type-check             # TypeScript check
-
-# Limpieza
-pnpm clean                  # Remover dist/ y node_modules/
-```
-
-## 📄 Licencia
-
-MIT License - Ver [LICENSE](./LICENSE) para detalles.
-
-## 🏛️ Agradecimientos
-
-- Comunidades maya contemporáneas de Guatemala
-- Smithsonian National Museum of American Indian
-- Academia de Lenguas Mayas de Guatemala (ALMG)
-- Investigadores académicos del calendario maya
-
----
-
-**Estado del Proyecto**: ✅ **Académicamente Validado** | 🧪 **46/46 Tests Pass** | 📊 **GMT 584283 Confirmed**
-
-**Versión**: 0.1.0 | **Licencia**: MIT | **Package Manager**: pnpm 8.15.1+
+Las imágenes PNG de nahuales y GIF de tonos que el código todavía referencia en `public/images/`
+vienen de proyectos con licencia GPL-3.0 y no se incluyen en el repositorio. La app no las usa en
+las vistas actuales.

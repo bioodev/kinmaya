@@ -1,0 +1,65 @@
+trama 1
+id: kinmaya-arquitectura
+tipo: arquitectura
+titulo: Kinmaya
+subtitulo: Motor de calendario maya y app web que corre en el navegador
+fuente: README de Kinmaya
+icono: calendar-month-outline
+autor: bioodev
+fecha: dic 2026
+
+insignia: TypeScript | application-brackets-outline
+insignia: React + Vite | monitor
+insignia: motor sin dependencias | package-variant-closed
+insignia: licencia MIT | license
+
+zona clientes : QUIÉN LO USA
+  icono: account-group
+  color: 1
+zona web : APP WEB · packages/maya-web
+  icono: monitor
+  color: 2
+zona motor : MOTOR · packages/maya-engine
+  icono: package-variant-closed
+  color: 3
+  borde: punteado
+
+nodo persona [clientes] 🧑 Persona
+  detalle: elige una fecha
+  icono: account
+nodo vistas [web] 🗓️ Vistas React
+  detalle: día · explorador · carta natal
+  icono: chart-box-outline
+nodo guia [web] 🤖 Guía IA simulada
+  detalle: textos de plantilla, sin clave
+  icono: robot-outline
+nodo perfiles [web] 💾 Perfiles locales
+  detalle: IndexedDB del navegador
+  icono: database
+nodo engine [motor] 🧮 MayaEngine
+  detalle: correlación GMT 584283
+  icono: package-variant-closed
+nodo ciclos [motor] 📐 Ciclos
+  detalle: Tzolk'in · Haab' · Cuenta Larga
+  icono: calendar-month-outline
+  columna: 2
+
+persona -> vistas : 1
+  ruta: 1
+persona -> guia : 2
+  ruta: 2
+persona -> perfiles : 3
+  ruta: 3
+vistas -> engine
+guia -> engine
+  ruta: 2
+engine -> ciclos
+
+leyenda: 1 | calcular una fecha
+leyenda: 2 | pedir una interpretación
+leyenda: 3 | guardar perfiles en el equipo
+cifra: 46 | pruebas del motor | tools
+cifra: 3 | idiomas | book-alphabet
+limite: La IA aún no llama a un modelo | robot-outline
+limite: Sin servidor ni cuentas | lock-open-outline
+limite: Dreamspell aparte, marcado como no maya | alert-circle-outline
