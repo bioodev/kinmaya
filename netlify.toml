@@ -1,0 +1,17 @@
+# Despliegue de la app web (packages/maya-web) en Netlify.
+# El filtro "@kinmaya/maya-web..." construye también sus dependencias del
+# workspace (primero @kinmaya/maya-engine, que la web consume desde dist/).
+[build]
+  base = "."
+  command = "pnpm install --frozen-lockfile && pnpm --filter \"@kinmaya/maya-web...\" build"
+  publish = "packages/maya-web/dist"
+
+[build.environment]
+  NODE_VERSION = "20"
+  PNPM_VERSION = "8.15.1"
+
+# SPA: cualquier ruta sirve index.html.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

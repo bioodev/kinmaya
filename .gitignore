@@ -9,12 +9,10 @@ dist/
 build/
 *.tsbuildinfo
 
-# Environment variables
+# Environment variables (solo se versiona .env.example)
 .env
-.env.local
-.env.development.local
-.env.test.local
-.env.production.local
+.env.*
+!.env.example
 
 # IDE and editor files
 .vscode/
@@ -97,7 +95,6 @@ dist
 
 # Gatsby files
 .cache/
-public
 
 # Storybook build outputs
 .out
@@ -124,3 +121,17 @@ packages/maya-web/.vite/
 .openai_api_key
 .anthropic_api_key
 api_keys.json
+
+# Agentes y herramientas locales
+.claude/
+.netlify/
+docs/notas/
+releases/
+
+# Código de terceros solo para consulta local (no redistribuir)
+docs/references/inspirational-repositories/
+
+# Imágenes PNG/GIF de nahuales y tonos copiadas de repos GPL-3.0
+# (jgregoriods/pyTun y calendarTools). No se usan en la app y su licencia
+# no es compatible con MIT: se mantienen fuera del repositorio.
+packages/maya-web/public/images/
