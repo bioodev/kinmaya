@@ -62,12 +62,16 @@ export interface AdvancedMayaData extends MayaKinData {
 }
 
 // Convert date to Kin number (using GMT correlation 584283)
+// Kin 1 = 1 Imix. The creation date (JDN 584283) is 4 Ajaw = Kin 160.
 export function dateToKin(date: Date): number {
   const GMT_CORRELATION = 584283;
-  const baseDate = new Date('1970-01-01');
-  const daysSinceEpoch = Math.floor((date.getTime() - baseDate.getTime()) / (1000 * 60 * 60 * 24));
-  const totalDays = GMT_CORRELATION + daysSinceEpoch;
-  return ((totalDays - 1) % 260) + 1;
+  const JDN_UNIX_EPOCH = 2440588; // JDN of 1970-01-01
+  const MS_PER_DAY = 1000 * 60 * 60 * 24;
+  // Use the calendar day as seen by the user, independent of time zone
+  const utcMidnight = Date.UTC(date.getFullYear(), date.getMonth(), date.getDate());
+  const jdn = JDN_UNIX_EPOCH + Math.floor(utcMidnight / MS_PER_DAY);
+  const daysSinceCreation = jdn - GMT_CORRELATION;
+  return (((daysSinceCreation + 159) % 260) + 260) % 260 + 1;
 }
 
 // Get basic Kin data

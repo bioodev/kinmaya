@@ -99,7 +99,7 @@ export function DateRangePicker({
           mode="range"
           defaultMonth={from}
           selected={{ from, to }}
-          onSelect={(range) => onDateRangeChange?.(range || { from: undefined, to: undefined })}
+          onSelect={(range) => onDateRangeChange?.({ from: range?.from, to: range?.to })}
           numberOfMonths={2}
         />
       </PopoverContent>

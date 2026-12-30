@@ -38,6 +38,7 @@ import Tone12 from './Tone12';
 import Tone13 from './Tone13';
 
 interface SVGIconProps {
+  id?: string;
   size?: number;
   className?: string;
   color?: string;

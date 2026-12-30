@@ -5,6 +5,10 @@ export {
   Tone8, Tone9, Tone10, Tone11, Tone12, Tone13,
   default
 } from './ToneIcon';
+import {
+  Tone1, Tone2, Tone3, Tone4, Tone5, Tone6, Tone7,
+  Tone8, Tone9, Tone10, Tone11, Tone12, Tone13,
+} from './ToneIcon';
 
 // Tone meanings and attributes
 export const TONE_MEANINGS = {

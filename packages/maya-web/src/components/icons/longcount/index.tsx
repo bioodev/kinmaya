@@ -7,6 +7,7 @@ export {
   WinalGlyph, 
   KinGlyph 
 } from './TimeUnits';
+import { BaktunGlyph, KatunGlyph, TunGlyph, WinalGlyph, KinGlyph } from './TimeUnits';
 
 // Long Count periods and their values
 export const LONG_COUNT_PERIODS = {
