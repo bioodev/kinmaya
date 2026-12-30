@@ -127,7 +127,7 @@ export function MayaWheel({ selectedDate = new Date(), highlightKin, size = 400,
     return kinPositions.find(pos => pos.kin === kin)
   }
 
-  const currentKinPosition = currentKin ? getKinAtPosition(currentKin.tzolkin.dayInCycle) : null
+  const currentKinPosition = currentKin ? getKinAtPosition(currentKin.tzolkin.kin) : null
   const highlightPosition = highlightKin ? getKinAtPosition(highlightKin) : null
 
   return (
@@ -142,7 +142,7 @@ export function MayaWheel({ selectedDate = new Date(), highlightKin, size = 400,
                 Current: {currentKin.tzolkin.tone} {currentKin.tzolkin.nahual}
               </span>
               <span className="text-sm text-gray-600 ml-2">
-                (Kin {currentKin.tzolkin.dayInCycle})
+                (Kin {currentKin.tzolkin.kin})
               </span>
             </div>
           )}
@@ -281,7 +281,7 @@ export function MayaWheel({ selectedDate = new Date(), highlightKin, size = 400,
                   className="text-xs"
                   fill="#6b7280"
                 >
-                  Kin {currentKin.tzolkin.dayInCycle}
+                  Kin {currentKin.tzolkin.kin}
                 </text>
               </g>
             )}

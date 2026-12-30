@@ -1,5 +1,3 @@
-import { generateText, streamText, tool } from 'ai'
-import { z } from 'zod'
 import { MayaEngine } from '@kinmaya/maya-engine'
 import { MayaNatalChartCalculator } from './maya-natal-chart'
 
@@ -7,7 +5,9 @@ import { MayaNatalChartCalculator } from './maya-natal-chart'
 const mayaEngine = new MayaEngine({ enableCache: true })
 const natalCalculator = new MayaNatalChartCalculator()
 
-// AI Configuration (note: requires API keys in environment)
+// AI configuration. The guide runs in mock mode: no model is called and no API key is used.
+// If a model is connected later, never ship the key in a VITE_* variable (it ends up in the
+// public bundle); use a serverless function or a key the user enters locally.
 export const mayaAIConfig = {
   // For demo purposes, we'll use a mock implementation
   // In production, you would configure with actual API keys
@@ -18,13 +18,9 @@ export const mayaAIConfig = {
 
 // Maya AI Tools
 export const mayaTools = {
-  calculateKin: tool({
+  calculateKin: {
     description: 'Calculate Maya Kin from birth date and provide interpretation',
-    parameters: z.object({
-      birthDate: z.string().describe('Birth date in YYYY-MM-DD format'),
-      includeNatalChart: z.boolean().default(false).describe('Include full natal chart calculation')
-    }),
-    execute: async ({ birthDate, includeNatalChart }) => {
+    execute: async ({ birthDate, includeNatalChart = false }: { birthDate: string; includeNatalChart?: boolean }) => {
       try {
         const date = new Date(birthDate)
         const mayaResult = mayaEngine.calculateMayaDate(date)
@@ -37,7 +33,7 @@ export const mayaTools = {
         
         return {
           success: true,
-          kinNumber: kinData.tzolkin.dayInCycle,
+          kinNumber: kinData.tzolkin.kin,
           tone: kinData.tzolkin.tone,
           nahual: kinData.tzolkin.nahual,
           color: kinData.tzolkin.color,
@@ -63,16 +59,11 @@ export const mayaTools = {
         }
       }
     }
-  }),
+  },
 
-  interpretKin: tool({
+  interpretKin: {
     description: 'Provide detailed interpretation of Maya Kin characteristics',
-    parameters: z.object({
-      tone: z.number().min(1).max(13).describe('Tzolkin tone (1-13)'),
-      nahual: z.string().describe('Tzolkin nahual/day sign'),
-      context: z.enum(['personality', 'daily_guidance', 'compatibility', 'life_purpose']).default('personality')
-    }),
-    execute: async ({ tone, nahual, context }) => {
+    execute: async ({ tone, nahual, context = 'personality' }: { tone: number; nahual: string; context?: 'personality' | 'daily_guidance' | 'compatibility' | 'life_purpose' }) => {
       try {
         // Mock interpretation based on traditional Maya knowledge
         const meaning = getMayaInterpretation(tone, nahual, context)
@@ -88,7 +79,7 @@ export const mayaTools = {
         }
       }
     }
-  })
+  }
 }
 
 // Mock AI response generator (for demo without API keys)

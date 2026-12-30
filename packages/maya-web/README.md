@@ -13,7 +13,7 @@ Interfaz web moderna y accesible para cálculos de calendario maya, interpretaci
 - **Compatibility**: Análisis de compatibilidad entre fechas
 
 ### Funcionalidades Adicionales
-- **AIChat**: Chat con IA para interpretaciones culturales (Anthropic Claude)
+- **AIChat**: Guía IA en modo simulado (textos de plantilla; no llama a ningún modelo)
 - **DailySync**: Sincronización con energías del día actual
 - **MayaWheel**: Visualización interactiva de ciclos maya
 - **Tema Oscuro/Claro**: Soporte completo de temas
@@ -22,7 +22,6 @@ Interfaz web moderna y accesible para cálculos de calendario maya, interpretaci
 - ⚛️ React 18 con TypeScript
 - ⚡ Vite para desarrollo y build ultrarrápido
 - 🎨 Tailwind CSS + Radix UI (componentes accesibles)
-- 🤖 Anthropic AI SDK para interpretaciones
 - 💾 IndexedDB para almacenamiento local (idb)
 - 🌍 i18next para internacionalización (preparado)
 
@@ -44,7 +43,7 @@ maya-web/
 │   │       ├── longcount/       # Números Long Count
 │   │       └── index.tsx
 │   ├── lib/                     # Lógica de negocio
-│   │   ├── ai-client.ts         # Cliente Anthropic
+│   │   ├── ai-client.ts         # Guía IA simulada
 │   │   ├── database.ts          # IndexedDB operations
 │   │   ├── maya-compatibility.ts
 │   │   ├── maya-natal-chart.ts
@@ -89,14 +88,9 @@ pnpm install
 
 ### Variables de Entorno
 
-Crea un archivo `.env.local` en `packages/maya-web/`:
+No se necesita ninguna. La app no usa claves de API.
 
-```bash
-# API Key de Anthropic (para funcionalidades de IA)
-VITE_ANTHROPIC_API_KEY=tu-api-key-aqui
-```
-
-> ⚠️ **Nota**: Las API keys deben mantener el prefijo `VITE_` para ser accesibles en el cliente.
+> ⚠️ No pongas claves de API en variables `VITE_*`: Vite las incrusta en el bundle público.
 
 ## 💻 Desarrollo
 
@@ -176,7 +170,7 @@ import { AIChat } from './components/AIChat';
 ```
 
 **Características**:
-- Streaming de respuestas con Anthropic Claude
+- Respuestas de plantilla (modo simulado, `mockMode: true`)
 - Contexto cultural y académico
 - Respuestas personalizadas según fecha maya
 
@@ -236,20 +230,12 @@ await saveUserProfile(db, {
 
 ## 🤖 Integración con IA
 
-### Cliente Anthropic
+### Modo simulado
 
-```typescript
-import { createAIClient } from './lib/ai-client';
-
-const client = createAIClient();
-
-// Streaming de respuestas
-const stream = await client.chat({
-  model: 'claude-3-opus-20240229',
-  messages: [{ role: 'user', content: 'Pregunta sobre calendario maya' }],
-  stream: true,
-});
-```
+`src/lib/ai-client.ts` expone `generateMayaInterpretation(prompt, kinData)`, que devuelve textos de
+plantilla armados con el tono y el nahual calculados por el motor. No hay SDK de IA instalado.
+Si se conecta un modelo, debe hacerse con una función serverless o con una clave que el usuario
+escriba en su navegador, y la app debe seguir funcionando sin clave.
 
 ### Contexto Cultural
 
@@ -325,10 +311,7 @@ El proyecto puede desplegarse en:
 
 ### Variables de Entorno en Producción
 
-Configura en tu plataforma:
-```bash
-VITE_ANTHROPIC_API_KEY=production-key
-```
+No hacen falta. El `netlify.toml` de la raíz del repo ya define el build.
 
 ## 🔧 Configuración
 

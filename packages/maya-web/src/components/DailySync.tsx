@@ -166,7 +166,7 @@ export function DailySync() {
       checkDate.setDate(today.getDate() + i)
 
       const mayaResult = engine.calculateMayaDate(checkDate)
-      const kinNumber = mayaResult.result.tzolkin.dayInCycle
+      const kinNumber = mayaResult.result.tzolkin.kin
 
       if (portalKins.includes(kinNumber)) {
         portalDays.push({
@@ -266,7 +266,7 @@ export function DailySync() {
                     syncData.today.tzolkin.nahualIndex + 1,
                     syncData.today.tzolkin.toneName,
                     syncData.today.tzolkin.nahualName,
-                    syncData.today.tzolkin.dayInCycle
+                    syncData.today.tzolkin.kin
                   )}
                   variant="standard"
                   layout="horizontal"

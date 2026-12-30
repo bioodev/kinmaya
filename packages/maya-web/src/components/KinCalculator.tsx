@@ -100,7 +100,7 @@ export function KinCalculator() {
         <div id="kin-wheel-container" className="flex justify-center">
           <MayaWheel
             selectedDate={result.gregorianDate}
-            highlightKin={result.mayaDate.tzolkin.dayInCycle}
+            highlightKin={result.mayaDate.tzolkin.kin}
             size={500}
           />
         </div>
@@ -117,7 +117,7 @@ export function KinCalculator() {
                 result.mayaDate.tzolkin.nahualIndex + 1,
                 result.mayaDate.tzolkin.toneName,
                 result.mayaDate.tzolkin.nahualName,
-                result.mayaDate.tzolkin.dayInCycle
+                result.mayaDate.tzolkin.kin
               )}
               variant="detailed"
               layout="card"
@@ -141,7 +141,7 @@ export function KinCalculator() {
                     {result.mayaDate.tzolkin.tone} {result.mayaDate.tzolkin.nahual}
                   </div>
                   <div id="kin-tzolkin-cycle-info" className="text-sm text-gray-600 mt-1">
-                    Día {result.mayaDate.tzolkin.dayInCycle} de 260
+                    Día {result.mayaDate.tzolkin.kin} de 260
                   </div>
                   <div id="kin-tzolkin-attributes" className="flex gap-2 mt-2">
                     <span className={`px-2 py-1 rounded text-xs font-medium bg-${result.mayaDate.tzolkin.color.toLowerCase()}-100 text-${result.mayaDate.tzolkin.color.toLowerCase()}-800`}>

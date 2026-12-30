@@ -57,8 +57,13 @@ export interface TzolkinDate {
   readonly nahual: NahualName;
   /** Day sign index (0-19) */
   readonly nahualIndex: number;
-  /** Position in 260-day cycle (1-260) */
+  /**
+   * Position in the 260-day cycle counted from the creation date (1-260).
+   * Day 0 of the Long Count (4 Ajaw) is 1. This is NOT the standard Kin number.
+   */
   readonly dayInCycle: number;
+  /** Standard Kin number (1-260): 1 Imix = 1, 13 Ajaw = 260 */
+  readonly kin: number;
   /** Associated color */
   readonly color: MayaColor;
   /** Associated direction */

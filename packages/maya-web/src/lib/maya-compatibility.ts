@@ -39,7 +39,7 @@ export class MayaCompatibilityCalculator {
       tone: maya1.result.tzolkin.tone,
       nahual: maya1.result.tzolkin.nahual,
       nahualIndex: maya1.result.tzolkin.nahualIndex,
-      kinNumber: maya1.result.tzolkin.dayInCycle,
+      kinNumber: maya1.result.tzolkin.kin,
       color: maya1.result.tzolkin.color,
       direction: maya1.result.tzolkin.direction,
       element: maya1.result.tzolkin.element
@@ -49,7 +49,7 @@ export class MayaCompatibilityCalculator {
       tone: maya2.result.tzolkin.tone,
       nahual: maya2.result.tzolkin.nahual,
       nahualIndex: maya2.result.tzolkin.nahualIndex,
-      kinNumber: maya2.result.tzolkin.dayInCycle,
+      kinNumber: maya2.result.tzolkin.kin,
       color: maya2.result.tzolkin.color,
       direction: maya2.result.tzolkin.direction,
       element: maya2.result.tzolkin.element

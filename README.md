@@ -80,6 +80,7 @@ const { result } = engine.calculateMayaDate(new Date(2012, 11, 21))
 result.longCount.formatted        // "13.0.0.0.0"
 result.tzolkin.tone               // 4
 result.tzolkin.nahual             // "AJAW"
+result.tzolkin.kin                // 160 (numeración habitual: 1 Imix = Kin 1)
 ```
 
 ### Despliegue en Netlify
@@ -109,7 +110,7 @@ netlify.toml      build y publicación en Netlify
 ## Pruebas
 
 ```bash
-pnpm test                                   # 46 pruebas del motor, 2 archivos
+pnpm test                                   # 52 pruebas del motor, 3 archivos
 pnpm --filter @kinmaya/maya-engine test:coverage
 ```
 
@@ -118,21 +119,19 @@ La app web no tiene pruebas automáticas.
 ## Límites
 
 - Proyecto personal en desarrollo (versión 0.1.0, sin publicar en npm).
-- La Guía IA no llama a ningún modelo: devuelve textos de plantilla. La dependencia del SDK de IA
-  está instalada pero sin usar. Si se conecta un modelo, la clave no debe ir en una variable
-  `VITE_*` (quedaría en el bundle público); debe pasar por una función serverless o la debe poner
-  cada usuario en su navegador.
-- El "Kin N" que muestran Explorador y Sincronización diaria es la posición del día contada desde
-  4 Ajaw (`tzolkin.dayInCycle` del motor), no la numeración habitual que empieza en 1 Imix. El tono
-  y el nahual sí son correctos. La vista Avanzado usa la numeración habitual.
-- `pnpm type-check` de la web reporta 34 errores de variables sin usar. El build usa `vite build` sin
+- La Guía IA no llama a ningún modelo: devuelve textos de plantilla y no hay SDK de IA instalado.
+  Si se conecta un modelo, la clave no debe ir en una variable `VITE_*` (quedaría en el bundle
+  público); debe pasar por una función serverless o la debe poner cada usuario en su navegador.
+- Los días portal de Sincronización diaria y las relaciones guía/análogo/antípoda/oculto son
+  conceptos de uso contemporáneo (cercanos al Dreamspell), aplicados sobre la cuenta tradicional.
+- `pnpm type-check` de la web reporta 32 errores de variables sin usar. El build usa `vite build` sin
   `tsc` para no bloquearse.
 - `pnpm lint` falla: el motor no encuentra el binario de ESLint y la configuración raíz extiende
   `@typescript-eslint/recommended` con un nombre que ESLint no resuelve.
 - Las interpretaciones (tonos, nahuales, guía/análogo/antípoda/oculto) son de uso contemporáneo y
   no pasaron revisión de guías espirituales ni de comunidades mayas. La traducción al kaqchikel
   cubre solo nombres y textos comunes.
-- El bundle de la web pesa unos 630 kB (sin dividir en partes).
+- El bundle de la web pesa unos 560 kB (sin dividir en partes).
 
 ## Autoría
 

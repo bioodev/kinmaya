@@ -92,7 +92,7 @@ export function UserProfile() {
       const mayaResult = engine.calculateMayaDate(date)
       const kinData = {
         birthDate: date.toISOString().split('T')[0],
-        kinNumber: mayaResult.result.tzolkin.dayInCycle,
+        kinNumber: mayaResult.result.tzolkin.kin,
         sealName: mayaResult.result.tzolkin.nahual,
         toneNumber: mayaResult.result.tzolkin.tone,
         longCount: `${mayaResult.result.longCount.baktun}.${mayaResult.result.longCount.katun}.${mayaResult.result.longCount.tun}.${mayaResult.result.longCount.winal}.${mayaResult.result.longCount.kin}`,
@@ -104,10 +104,10 @@ export function UserProfile() {
       const chartData = {
         birthDate: date.toISOString().split('T')[0],
         centralKin: natalChart.kinNumber,
-        guideKin: natalChart.guideKin.tzolkin.dayInCycle,
-        challengeKin: natalChart.challengeKin.tzolkin.dayInCycle,
-        hiddenKin: natalChart.hiddenKin.tzolkin.dayInCycle,
-        supportKin: natalChart.supportKin.tzolkin.dayInCycle,
+        guideKin: natalChart.guideKin.tzolkin.kin,
+        challengeKin: natalChart.challengeKin.tzolkin.kin,
+        hiddenKin: natalChart.hiddenKin.tzolkin.kin,
+        supportKin: natalChart.supportKin.tzolkin.kin,
         chartData: natalChart
       }
 

@@ -31,10 +31,10 @@ export function NatalChart({ birthDate, onCalculated }: NatalChartProps) {
       await saveChart({
         birthDate: date.toISOString().split('T')[0],
         centralKin: natalChart.kinNumber,
-        guideKin: natalChart.guideKin.tzolkin.dayInCycle,
-        challengeKin: natalChart.challengeKin.tzolkin.dayInCycle,
-        hiddenKin: natalChart.hiddenKin.tzolkin.dayInCycle,
-        supportKin: natalChart.supportKin.tzolkin.dayInCycle,
+        guideKin: natalChart.guideKin.tzolkin.kin,
+        challengeKin: natalChart.challengeKin.tzolkin.kin,
+        hiddenKin: natalChart.hiddenKin.tzolkin.kin,
+        supportKin: natalChart.supportKin.tzolkin.kin,
         chartData: natalChart
       })
 
@@ -101,7 +101,7 @@ export function NatalChart({ birthDate, onCalculated }: NatalChartProps) {
             kin.tzolkin.nahualIndex + 1,
             kin.tzolkin.toneName,
             kin.tzolkin.nahualName,
-            kin.tzolkin.dayInCycle
+            kin.tzolkin.kin
           )}
           variant="compact"
           layout="vertical"

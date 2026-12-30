@@ -58,7 +58,7 @@ engine -> ciclos
 leyenda: 1 | calcular una fecha
 leyenda: 2 | pedir una interpretación
 leyenda: 3 | guardar perfiles en el equipo
-cifra: 46 | pruebas del motor | tools
+cifra: 52 | pruebas del motor | tools
 cifra: 3 | idiomas | book-alphabet
 limite: La IA aún no llama a un modelo | robot-outline
 limite: Sin servidor ni cuentas | lock-open-outline

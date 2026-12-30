@@ -11,7 +11,7 @@ Motor de cálculo Maya puro en TypeScript que implementa algoritmos precisos bas
 - **📊 Tests Canónicos**: Validado contra fechas históricas clave del calendario maya
 - **🚀 Zero Dependencies**: Motor puro TypeScript sin dependencias externas
 - **💾 Caching Opcional**: Sistema de cache configurable para performance
-- **🔍 Validación Completa**: 46 tests unitarios con 100% pass rate
+- **🔍 Validación Completa**: 52 tests unitarios con 100% pass rate
 
 ## 📦 Instalación
 
@@ -364,4 +364,4 @@ Las contribuciones son bienvenidas. Por favor:
 
 ---
 
-**Versión**: 0.1.0 | **Status**: ✅ Académicamente Validado | **Tests**: 46/46 Pass | **GMT**: 584283 ✓
+**Versión**: 0.1.0 | **Status**: ✅ Académicamente Validado | **Tests**: 52/52 Pass | **GMT**: 584283 ✓

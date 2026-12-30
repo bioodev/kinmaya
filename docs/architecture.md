@@ -20,10 +20,13 @@ Librería TypeScript sin dependencias de ejecución. Se compila con `tsup` a ESM
 - `calculations/`: `tzolkin.ts`, `haab.ts`, `longcount.ts`, `calendar-round.ts`,
   `lords-of-night.ts`.
 - `core/MayaEngine.ts`: clase `MayaEngine` con `calculateMayaDate()` y caché opcional.
-- Pruebas: `tests/unit/` (Vitest), 46 casos con las fechas canónicas.
+- Pruebas: `tests/unit/` (Vitest), 52 casos con las fechas canónicas.
 
-Nota: `tzolkin.dayInCycle` cuenta desde 4 Ajaw (fecha de creación = 1). No es la numeración
-habitual de kines (1 Imix = 1).
+`TzolkinDate` tiene dos posiciones en el ciclo de 260 días:
+
+- `kin`: numeración habitual (1 Imix = 1, 13 Ajaw = 260). Es la que muestra la web.
+- `dayInCycle`: posición contada desde la fecha de creación (4 Ajaw = 1). Se conserva por
+  compatibilidad; no usarla como número de Kin.
 
 ### `packages/maya-web`
 
@@ -34,8 +37,8 @@ React 18 + Vite 5 + Tailwind + Radix UI. Navegación por estado en `App.tsx` (si
 - `src/lib/advanced-maya-calculations.ts`: kin habitual (1 Imix = 1) desde la fecha con GMT 584283,
   y kines guía, análogo, antípoda y oculto.
 - `src/lib/dreamspell-*.ts`: cuenta Dreamspell, separada del motor.
-- `src/lib/ai-client.ts`: guía IA en modo simulado (`mockMode: true`); arma textos de plantilla.
-  Importa el paquete `ai` solo para definir herramientas; no se llama a ningún modelo.
+- `src/lib/ai-client.ts`: guía IA en modo simulado (`mockMode: true`); arma textos de plantilla
+  con datos del motor. No hay SDK de IA instalado ni se llama a ningún modelo.
 - `src/lib/database.ts`: perfiles y preferencias en IndexedDB (`idb`).
 - `src/i18n/`: i18next con recursos `es`, `en` y `kaq`.
 - Íconos: `components/icons/nahuales-svg/` (SVG adaptados de MiguelYax/mayan-calendar, MIT).
@@ -54,7 +57,6 @@ el motor debe compilarse antes.
 | i18next, react-i18next | idiomas |
 | idb | IndexedDB |
 | date-fns, react-day-picker | fechas y selector |
-| ai, @ai-sdk/anthropic, zod | definición de herramientas de la guía IA (sin llamadas reales) |
 | tsup, vitest | build y pruebas del motor |
 
 ## Build e infraestructura
@@ -63,7 +65,7 @@ el motor debe compilarse antes.
   Salida: `packages/maya-web/dist`.
 - `netlify.toml` (raíz): ese comando, `publish = "packages/maya-web/dist"`, Node 20, pnpm 8.15.1 y
   redirección SPA a `index.html`.
-- El script `build` de la web no corre `tsc` (hay 34 errores de variables sin usar);
+- El script `build` de la web no corre `tsc` (hay 32 errores de variables sin usar);
   `pnpm --filter @kinmaya/maya-web type-check` los muestra.
 
 ## Si se conecta un modelo de IA

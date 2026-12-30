@@ -29,6 +29,7 @@ pnpm --filter @kinmaya/maya-web type-check     # tsc; hoy con errores de variabl
 
 ## Reglas
 
+- El número de Kin es `tzolkin.kin` (1 Imix = 1); `dayInCycle` cuenta desde 4 Ajaw.
 - Rigor: cualquier cambio de cálculo debe pasar las fechas canónicas de las pruebas
   (creación 0.0.0.0.0 4 Ajaw 8 Kumk'u; 2012-12-21 13.0.0.0.0 4 Ajaw 3 K'ank'in).
 - El motor sigue sin dependencias de ejecución.

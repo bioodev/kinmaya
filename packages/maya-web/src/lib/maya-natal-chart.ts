@@ -15,6 +15,7 @@ interface MayaDate {
     tone: number
     nahual: string
     dayInCycle: number
+    kin: number
     color: string
     direction: string
     element: string
@@ -44,7 +45,7 @@ export class MayaNatalChartCalculator {
     const central = centralMaya.result
     
     // Calculate Kin number (1-260 based on Tzolk'in position)
-    const kinNumber = central.tzolkin.dayInCycle
+    const kinNumber = central.tzolkin.kin
 
     // Calculate guide kin (tone + 1, same nahual, wrapping at 13)
     const guideTone = central.tzolkin.tone === 13 ? 1 : central.tzolkin.tone + 1
@@ -61,7 +62,7 @@ export class MayaNatalChartCalculator {
     const hiddenKin = this.findKinByToneAndNahual(hiddenTone, hiddenNahual)
 
     // Calculate support kin (antipode - opposite in Tzolk'in wheel)
-    const supportDayInCycle = ((central.tzolkin.dayInCycle + 130 - 1) % 260) + 1
+    const supportDayInCycle = ((central.tzolkin.kin + 130 - 1) % 260) + 1
     const supportKin = this.findKinByDayInCycle(supportDayInCycle)
 
     return {
@@ -106,7 +107,7 @@ export class MayaNatalChartCalculator {
     // Using today as base and adjusting
     const today = new Date()
     const todayMaya = this.engine.calculateMayaDate(today)
-    const todayDayInCycle = todayMaya.result.tzolkin.dayInCycle
+    const todayDayInCycle = todayMaya.result.tzolkin.kin
     
     // Calculate offset needed
     let offset = dayInCycle - todayDayInCycle

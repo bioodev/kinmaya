@@ -49,6 +49,8 @@ export function calculateTzolkin(daysSinceCorrelation: number): TzolkinDate {
     nahual,
     nahualIndex,
     dayInCycle: tzolkinPosition + 1,
+    // Standard Kin number: 1 Imix = Kin 1. Day 0 (4 Ajaw) is Kin 160.
+    kin: ((tzolkinPosition + 159) % CALENDAR_CYCLES.TZOLKIN_DAYS) + 1,
     color,
     direction,
     element,
