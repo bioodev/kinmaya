@@ -7,7 +7,14 @@
     "compatibility": "Compatibilidad",
     "aiGuide": "Guía IA",
     "profiles": "Perfiles",
-    "dreamspell": "Dreamspell ⚠️"
+    "dreamspell": "Dreamspell",
+    "menu": "Menú",
+    "menuToggle": "Abrir o cerrar el menú",
+    "home": "Kinmaya, ir al inicio",
+    "main": "Navegación principal",
+    "skip": "Saltar al contenido",
+    "loading": "Cargando vista…",
+    "notFoundTitle": "Kinmaya"
   },
   "buttons": {
     "calculate": "Calcular",
@@ -78,5 +85,11 @@
     "search": "Buscar",
     "filter": "Filtrar",
     "sort": "Ordenar"
+  },
+  "theme": {
+    "toggle": "Cambiar tema",
+    "light": "Claro",
+    "dark": "Oscuro",
+    "system": "Sistema"
   }
 }

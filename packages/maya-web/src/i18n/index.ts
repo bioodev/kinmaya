@@ -109,6 +109,13 @@ i18n
     nsSeparator: ':' // Use colon for namespace separation
   })
 
+// Mantiene <html lang> sincronizado con el idioma activo
+const syncHtmlLang = (lng: string) => {
+  document.documentElement.lang = lng || 'es'
+}
+i18n.on('languageChanged', syncHtmlLang)
+syncHtmlLang(i18n.language)
+
 // Export for external usage
 export default i18n
 
