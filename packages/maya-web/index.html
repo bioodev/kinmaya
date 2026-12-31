@@ -1,14 +1,43 @@
 <!doctype html>
-<html lang="en">
+<html lang="es">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Kinmaya - Maya Calendar Explorer</title>
-    <meta name="description" content="Explore the Maya calendar system with culturally sensitive and academically accurate calculations">
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#111620" />
+    <title>Kinmaya: explorador del calendario maya</title>
+    <meta name="description" content="Explora el calendario maya (Tzolk'in, Haab' y Cuenta Larga) con cálculos rigurosos y culturalmente respetuosos, correlación GMT 584283." />
+    <link rel="canonical" href="https://kinmaya.netlify.app/" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Kinmaya" />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:title" content="Kinmaya: explorador del calendario maya" />
+    <meta property="og:description" content="Tzolk'in, Haab' y Cuenta Larga con cálculos rigurosos y culturalmente respetuosos." />
+    <meta property="og:url" content="https://kinmaya.netlify.app/" />
+    <meta property="og:image" content="https://kinmaya.netlify.app/og.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Logotipo de Kinmaya: tres puntos y dos barras sobre fondo oscuro" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Kinmaya: explorador del calendario maya" />
+    <meta name="twitter:description" content="Tzolk'in, Haab' y Cuenta Larga con cálculos rigurosos y culturalmente respetuosos." />
+    <meta name="twitter:image" content="https://kinmaya.netlify.app/og.png" />
+
+    <script>
+      // Fija la clase de tema antes del primer pintado (evita el parpadeo).
+      try {
+        var t = localStorage.getItem('kinmaya-ui-theme') || 'dark';
+        if (t === 'system') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.classList.add(t);
+      } catch (e) { document.documentElement.classList.add('dark'); }
+    </script>
   </head>
   <body>
     <div id="root"></div>
+    <noscript>Kinmaya necesita JavaScript para calcular las fechas del calendario maya.</noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
