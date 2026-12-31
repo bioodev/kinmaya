@@ -92,7 +92,7 @@ export function NatalChart({ birthDate, onCalculated }: NatalChartProps) {
       <div className={`maya-card p-4 h-full ${className}`}>
         <div className="flex items-center gap-2 mb-3">
           <Icon className={`w-5 h-5 text-${color}-600`} />
-          <h3 className="font-semibold text-lg">{title}</h3>
+          <h2 className="font-semibold text-lg">{title}</h2>
         </div>
 
         <KinDisplay
@@ -109,7 +109,7 @@ export function NatalChart({ birthDate, onCalculated }: NatalChartProps) {
           className="mb-3"
         />
 
-        <div className="text-sm text-gray-700">
+        <div className="text-sm text-foreground">
           <div className="font-medium mb-1">{description}</div>
           <div className="italic text-xs text-muted-foreground">{meaning.lifeGuidance}</div>
         </div>
@@ -121,7 +121,7 @@ export function NatalChart({ birthDate, onCalculated }: NatalChartProps) {
     return (
       <div id="natal-chart-loading" className="max-w-7xl mx-auto p-6" role="status" aria-live="polite">
         <div className="text-center">
-          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary mx-auto mb-4" aria-hidden="true"></div>
+          <div className="motion-safe:animate-spin rounded-full h-12 w-12 border-b-2 border-primary mx-auto mb-4" aria-hidden="true"></div>
           <p className="text-muted-foreground">Calculando carta natal...</p>
         </div>
       </div>

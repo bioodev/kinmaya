@@ -59,7 +59,7 @@ export function Compatibility() {
   }
 
   return (
-    <div id="compatibility-container" className="maya-container-wide">
+    <div id="compatibility-container" className="maya-container-wide" lang="en">
       <div id="compatibility-header" className="text-center">
         <h1 id="compatibility-title" className="page-title mb-3">
           Maya Compatibility Analysis
@@ -79,11 +79,11 @@ export function Compatibility() {
         <div id="compatibility-input-grid" className="maya-two-column">
           {/* Person 1 */}
           <div id="compatibility-person1" className="space-y-4">
-            <h3 className="font-medium text-gray-700">Person 1</h3>
+            <h3 className="font-medium text-foreground">Person 1</h3>
 
             {calculations.length > 0 && (
               <div id="compatibility-person1-profile-selector">
-                <label htmlFor="compatibility-profile1-select" className="block text-sm font-medium text-gray-700 mb-1">
+                <label htmlFor="compatibility-profile1-select" className="block text-sm font-medium text-foreground mb-1">
                   Select from saved profiles
                 </label>
                 <select
@@ -122,11 +122,11 @@ export function Compatibility() {
 
           {/* Person 2 */}
           <div id="compatibility-person2" className="space-y-4">
-            <h3 className="font-medium text-gray-700">Person 2</h3>
+            <h3 className="font-medium text-foreground">Person 2</h3>
 
             {calculations.length > 0 && (
               <div id="compatibility-person2-profile-selector">
-                <label htmlFor="compatibility-profile2-select" className="block text-sm font-medium text-gray-700 mb-1">
+                <label htmlFor="compatibility-profile2-select" className="block text-sm font-medium text-foreground mb-1">
                   Select from saved profiles
                 </label>
                 <select
@@ -181,7 +181,7 @@ export function Compatibility() {
       {result && (
         <div id="compatibility-results" className="space-y-6">
           {/* Compatibility Score */}
-          <div id="compatibility-score-card" className="maya-card p-8 text-center bg-gradient-to-br from-primary-50 to-primary-100 border-primary-200">
+          <div id="compatibility-score-card" className="maya-card p-8 text-center bg-gradient-to-br from-primary/10 to-primary/5 border-primary/30">
             <div id="compatibility-score-header" className="flex items-center justify-center gap-3 mb-4">
               {getScoreIcon(result.score)}
               <h2 className="text-2xl font-bold">Compatibility Analysis</h2>
@@ -191,22 +191,22 @@ export function Compatibility() {
               <div id="compatibility-score-percentage" className={`text-6xl font-bold mb-2 ${getScoreColor(result.score)}`} role="status" aria-live="polite">
                 {result.score}%
               </div>
-              <div id="compatibility-score-category" className="text-xl font-semibold text-gray-800 mb-2">
+              <div id="compatibility-score-category" className="text-xl font-semibold text-foreground mb-2">
                 {result.category}
               </div>
-              <div id="compatibility-score-description" className="text-gray-600 max-w-2xl mx-auto">
+              <div id="compatibility-score-description" className="text-muted-foreground max-w-2xl mx-auto">
                 {getCategoryDescription(result.category)}
               </div>
             </div>
 
             <div id="compatibility-score-details" className="grid md:grid-cols-2 gap-4 text-sm">
               <div id="compatibility-relationship-type" className="bg-white/50 rounded-lg p-3">
-                <div className="font-medium text-gray-700">Relationship Type</div>
-                <div className="text-primary-700">{result.kinRelationship}</div>
+                <div className="font-medium text-foreground">Relationship Type</div>
+                <div className="text-primary">{result.kinRelationship}</div>
               </div>
               <div id="compatibility-harmonic-number" className="bg-white/50 rounded-lg p-3">
-                <div className="font-medium text-gray-700">Harmonic Number</div>
-                <div className="text-primary-700">{result.harmonic}</div>
+                <div className="font-medium text-foreground">Harmonic Number</div>
+                <div className="text-primary">{result.harmonic}</div>
               </div>
             </div>
           </div>
@@ -214,7 +214,7 @@ export function Compatibility() {
           {/* Description */}
           <div id="compatibility-overview" className="maya-card p-6">
             <h3 className="text-xl font-semibold mb-4">Overview</h3>
-            <p id="compatibility-overview-text" className="text-gray-700 leading-relaxed">
+            <p id="compatibility-overview-text" className="text-foreground leading-relaxed">
               {result.description}
             </p>
           </div>
@@ -228,7 +228,7 @@ export function Compatibility() {
               </div>
               <ul id="compatibility-strengths-list" className="space-y-2">
                 {result.strengths.map((strength, index) => (
-                  <li key={index} className="flex items-start gap-2 text-gray-700">
+                  <li key={index} className="flex items-start gap-2 text-foreground">
                     <div className="w-2 h-2 bg-green-500 rounded-full mt-2 flex-shrink-0" aria-hidden="true"></div>
                     <span>{strength}</span>
                   </li>
@@ -245,13 +245,13 @@ export function Compatibility() {
               <ul id="compatibility-challenges-list" className="space-y-2">
                 {result.challenges.length > 0 ? (
                   result.challenges.map((challenge, index) => (
-                    <li key={index} className="flex items-start gap-2 text-gray-700">
+                    <li key={index} className="flex items-start gap-2 text-foreground">
                       <div className="w-2 h-2 bg-yellow-500 rounded-full mt-2 flex-shrink-0" aria-hidden="true"></div>
                       <span>{challenge}</span>
                     </li>
                   ))
                 ) : (
-                  <li className="text-gray-500 italic">
+                  <li className="text-muted-foreground italic">
                     No specific challenges identified - this is a naturally harmonious pairing!
                   </li>
                 )}
@@ -262,11 +262,11 @@ export function Compatibility() {
           {/* Advice */}
           <div id="compatibility-advice" className="maya-card p-6">
             <div className="flex items-center gap-2 mb-4">
-              <Users className="w-5 h-5 text-primary-600" />
+              <Users className="w-5 h-5 text-primary" />
               <h3 className="text-xl font-semibold">Relationship Guidance</h3>
             </div>
-            <div id="compatibility-advice-content" className="bg-primary-50 rounded-lg p-4">
-              <p className="text-gray-700 leading-relaxed">
+            <div id="compatibility-advice-content" className="bg-primary/10 rounded-lg p-4">
+              <p className="text-foreground leading-relaxed">
                 {result.advice}
               </p>
             </div>
@@ -277,9 +277,9 @@ export function Compatibility() {
       {/* Quick Tips */}
       <div id="compatibility-tips" className="maya-card p-6">
         <h3 className="text-lg font-semibold mb-4">Understanding Maya Compatibility</h3>
-        <div id="compatibility-tips-grid" className="grid md:grid-cols-2 gap-4 text-sm text-gray-600">
+        <div id="compatibility-tips-grid" className="grid md:grid-cols-2 gap-4 text-sm text-muted-foreground">
           <div id="compatibility-score-ranges">
-            <h4 className="font-medium text-gray-800 mb-2">Score Ranges:</h4>
+            <h4 className="font-medium text-foreground mb-2">Score Ranges:</h4>
             <ul className="space-y-1">
               <li><span className="text-green-600">85-100:</span> Exceptional harmony</li>
               <li><span className="text-blue-600">70-84:</span> Very compatible</li>
@@ -289,7 +289,7 @@ export function Compatibility() {
             </ul>
           </div>
           <div id="compatibility-factors">
-            <h4 className="font-medium text-gray-800 mb-2">Factors Considered:</h4>
+            <h4 className="font-medium text-foreground mb-2">Factors Considered:</h4>
             <ul className="space-y-1">
               <li>• Tone harmony and rhythm</li>
               <li>• Nahual energy compatibility</li>

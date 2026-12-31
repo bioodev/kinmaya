@@ -131,29 +131,27 @@ export function MayaWheel({ selectedDate = new Date(), highlightKin, size = 400,
   const highlightPosition = highlightKin ? getKinAtPosition(highlightKin) : null
 
   return (
-    <div id={wheelId} className="flex flex-col items-center space-y-4" role="img" aria-label="Maya Tzolk'in calendar wheel - 260-day sacred count with 20 nahuales and 13 tones">
-      <div className="maya-card p-6">
+    <div id={wheelId} className="flex w-full flex-col items-center space-y-4" lang="en">
+      <div className="maya-card w-full p-4 sm:p-6" style={{ maxWidth: size + 64 }}>
         <div id={`${baseId}-header`} className="text-center mb-4">
-          <h3 id={`${baseId}-title`} className="text-xl font-semibold">Tzolk'in Sacred Calendar Wheel</h3>
-          <p id={`${baseId}-description`} className="text-gray-600">260-day sacred count with 20 nahuales and 13 tones</p>
+          <h2 id={`${baseId}-title`} className="text-xl font-semibold">Tzolk'in Sacred Calendar Wheel</h2>
+          <p id={`${baseId}-description`} className="text-muted-foreground">260-day sacred count with 20 nahuales and 13 tones</p>
           {currentKin && (
             <div id={`${baseId}-current-kin`} className="mt-2" role="status" aria-live="polite">
-              <span className="text-lg font-bold text-primary-700">
+              <span className="text-lg font-bold text-primary">
                 Current: {currentKin.tzolkin.tone} {currentKin.tzolkin.nahual}
               </span>
-              <span className="text-sm text-gray-600 ml-2">
+              <span className="text-sm text-muted-foreground ml-2">
                 (Kin {currentKin.tzolkin.kin})
               </span>
             </div>
           )}
         </div>
 
-        <div id={`${baseId}-svg-container`} className="relative">
+        <div id={`${baseId}-svg-container`} className="relative mx-auto w-full" style={{ maxWidth: size }}>
           <svg
             id={svgId}
-            width={size}
-            height={size}
-            className="drop-shadow-lg"
+            className="h-auto w-full drop-shadow-lg"
             viewBox={`0 0 ${size} ${size}`}
             role="img"
             aria-label="Interactive Maya calendar wheel showing 260 days arranged in circular pattern"
@@ -213,7 +211,7 @@ export function MayaWheel({ selectedDate = new Date(), highlightKin, size = 400,
                   stroke={isCurrentKin || isHighlighted ? '#ffffff' : 'none'}
                   strokeWidth={isCurrentKin || isHighlighted ? 2 : 0}
                   opacity={isCurrentKin || isHighlighted || isHovered ? 1 : 0.7}
-                  className="cursor-pointer transition-all duration-200"
+                  className="cursor-pointer motion-safe:transition-[r,opacity] duration-200"
                   onMouseEnter={() => setHoveredKin(pos.kin)}
                   onMouseLeave={() => setHoveredKin(null)}
                 />
@@ -300,8 +298,8 @@ export function MayaWheel({ selectedDate = new Date(), highlightKin, size = 400,
       </div>
 
       {/* Legend */}
-      <div className="maya-card p-4 max-w-md">
-        <h4 className="font-medium mb-3">Maya Calendar Colors</h4>
+      <div className="maya-card w-full p-4 max-w-md">
+        <h3 className="font-medium mb-3">Maya Calendar Colors</h3>
         <div className="grid grid-cols-2 gap-2 text-sm">
           <div className="flex items-center gap-2">
             <div className="w-4 h-4 bg-red-600 rounded"></div>
@@ -321,7 +319,7 @@ export function MayaWheel({ selectedDate = new Date(), highlightKin, size = 400,
           </div>
         </div>
         
-        <div className="mt-4 pt-3 border-t border-gray-200">
+        <div className="mt-4 pt-3 border-t border-border">
           <div className="flex items-center gap-2 text-sm">
             <div className="w-4 h-4 bg-red-600 rounded-full border-2 border-white"></div>
             <span>Current Kin</span>

@@ -89,7 +89,7 @@ export function BirthDatePicker({
             "block text-sm font-medium transition-colors",
             hasError
               ? "text-red-600 dark:text-red-400"
-              : "text-gray-700 dark:text-gray-300"
+              : "text-foreground dark:text-gray-300"
           )}
         >
           {label}
@@ -130,7 +130,7 @@ export function BirthDatePicker({
 
             // Normal state
             !hasError && !disabled && [
-              "border-gray-300 dark:border-gray-600",
+              "border-border dark:border-gray-600",
               "focus:ring-blue-500 focus:ring-opacity-50",
               "hover:border-gray-400 dark:hover:border-gray-500"
             ],
@@ -144,9 +144,9 @@ export function BirthDatePicker({
 
             // Disabled state
             disabled && [
-              "bg-gray-100 dark:bg-gray-800",
-              "border-gray-200 dark:border-gray-700",
-              "text-gray-500 dark:text-gray-400",
+              "bg-muted dark:bg-gray-800",
+              "border-border dark:border-gray-700",
+              "text-muted-foreground dark:text-gray-400",
               "cursor-not-allowed"
             ]
           )}
@@ -160,8 +160,8 @@ export function BirthDatePicker({
             hasError
               ? "text-red-400"
               : disabled
-                ? "text-gray-400"
-                : "text-gray-500 dark:text-gray-400"
+                ? "text-muted-foreground"
+                : "text-muted-foreground dark:text-gray-400"
           )}
           aria-hidden="true"
         />
@@ -175,7 +175,7 @@ export function BirthDatePicker({
       )}
 
       {!error && !disabled && (
-        <p id={helpId} className="text-xs text-gray-500 dark:text-gray-400">
+        <p id={helpId} className="text-xs text-muted-foreground dark:text-gray-400">
           Selecciona tu fecha de nacimiento para calcular tu Kin Maya
         </p>
       )}

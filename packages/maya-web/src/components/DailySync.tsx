@@ -183,9 +183,9 @@ export function DailySync() {
 
   if (loading) {
     return (
-      <div id="daily-sync-loading" className="max-w-7xl mx-auto p-6" role="status" aria-live="polite">
+      <div id="daily-sync-loading" lang="en" className="max-w-7xl mx-auto p-6" role="status" aria-live="polite">
         <div className="text-center">
-          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary mx-auto mb-4" aria-hidden="true"></div>
+          <div className="motion-safe:animate-spin rounded-full h-12 w-12 border-b-2 border-primary mx-auto mb-4" aria-hidden="true"></div>
           <p className="text-muted-foreground">Synchronizing with Maya calendar...</p>
         </div>
       </div>
@@ -194,10 +194,10 @@ export function DailySync() {
 
   if (!syncData) {
     return (
-      <div id="daily-sync-error" className="max-w-7xl mx-auto p-6">
+      <div id="daily-sync-error" lang="en" className="max-w-7xl mx-auto p-6">
         <div id="daily-sync-error-card" className="maya-card p-8 text-center">
           <Calendar className="w-16 h-16 mx-auto mb-4 text-muted-foreground" />
-          <h3 className="text-xl font-semibold text-foreground mb-2">Sync Failed</h3>
+          <h1 className="text-xl font-semibold text-foreground mb-2">Sync Failed</h1>
           <p className="text-muted-foreground mb-4">Unable to load Maya calendar synchronization</p>
           <button
             id="daily-sync-retry-button"
@@ -213,7 +213,7 @@ export function DailySync() {
   }
 
   return (
-    <div id="daily-sync-container" className="maya-container-wide">
+    <div id="daily-sync-container" className="maya-container-wide" lang="en">
       <div id="daily-sync-header" className="text-center">
         <h1 id="daily-sync-title" className="page-title mb-3">
           Daily Maya Sync
@@ -226,7 +226,7 @@ export function DailySync() {
           <button
             id="daily-sync-refresh-button"
             onClick={loadDailySync}
-            className="p-1 hover:text-primary transition-colors rounded-md hover:bg-accent"
+            className="p-2.5 hover:text-primary transition-colors rounded-md hover:bg-accent"
             aria-label="Refresh daily Maya sync"
           >
             <RefreshCw className="w-4 h-4" />
@@ -237,7 +237,7 @@ export function DailySync() {
               type="checkbox"
               checked={autoRefresh}
               onChange={(e) => setAutoRefresh(e.target.checked)}
-              className="rounded border-border text-primary focus:ring-primary focus:ring-offset-0 transition-colors"
+              className="h-5 w-5 rounded border-border text-primary focus:ring-primary focus:ring-offset-0 transition-colors"
               aria-label="Enable auto-refresh hourly"
             />
             <span className="text-sm text-muted-foreground group-hover:text-primary transition-colors">Auto-refresh hourly</span>

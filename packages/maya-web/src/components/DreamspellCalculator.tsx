@@ -83,10 +83,10 @@ export function DreamspellCalculator({ mayaEngine, className = '' }: DreamspellC
   const getColorClass = (color: string): string => {
     switch (color) {
       case 'rojo': return 'text-red-600 bg-red-50 border-red-200 dark:text-red-400 dark:bg-red-900/20 dark:border-red-800';
-      case 'blanco': return 'text-gray-600 bg-gray-50 border-gray-200 dark:text-gray-300 dark:bg-gray-800 dark:border-gray-700';
-      case 'azul': return 'text-blue-600 bg-blue-50 border-blue-200 dark:text-blue-400 dark:bg-blue-900/20 dark:border-blue-800';
+      case 'blanco': return 'text-muted-foreground bg-muted/50 border-border dark:text-gray-300 dark:bg-gray-800 dark:border-gray-700';
+      case 'azul': return 'text-blue-600 bg-blue-500/10 border-blue-200 dark:text-blue-400 dark:bg-blue-900/20 dark:border-blue-800';
       case 'amarillo': return 'text-yellow-600 bg-yellow-50 border-yellow-200 dark:text-yellow-400 dark:bg-yellow-900/20 dark:border-yellow-800';
-      default: return 'text-gray-600 bg-gray-50 border-gray-200';
+      default: return 'text-muted-foreground bg-muted/50 border-border';
     }
   };
 
@@ -95,12 +95,16 @@ export function DreamspellCalculator({ mayaEngine, className = '' }: DreamspellC
       {/* Header Section */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
         <div>
-          <h1 className="text-2xl font-bold text-foreground">Explorador del Calendario</h1>
+          <h1 className="text-2xl font-bold text-foreground">Explorador del Dreamspell</h1>
           <p className="text-sm text-muted-foreground">Descubre tu Kin y las energías diarias</p>
         </div>
 
         <div className="flex items-center gap-2 bg-card p-2 rounded-lg border border-border shadow-sm">
+          <label htmlFor="dreamspell-birth-date" className="sr-only">Fecha de nacimiento</label>
           <input
+            id="dreamspell-birth-date"
+            name="birthDate"
+            autoComplete="bday"
             type="date"
             value={birthDate}
             onChange={(e) => setBirthDate(e.target.value)}
@@ -109,25 +113,28 @@ export function DreamspellCalculator({ mayaEngine, className = '' }: DreamspellC
           />
           <button
             onClick={handleToday}
-            className="px-3 py-1.5 text-sm font-medium bg-secondary text-secondary-foreground hover:bg-secondary/80 rounded-md transition-colors"
+            className="px-3 py-2.5 text-sm font-medium bg-secondary text-secondary-foreground hover:bg-secondary/80 rounded-md transition-colors"
           >
             Hoy
           </button>
           <button
             onClick={() => setShowWheel(!showWheel)}
-            className={`p-1.5 rounded-md transition-colors ${showWheel ? 'bg-primary/10 text-primary' : 'text-muted-foreground hover:bg-accent'}`}
+            className={`p-2.5 rounded-md transition-colors ${showWheel ? 'bg-primary/10 text-primary' : 'text-muted-foreground hover:bg-accent'}`}
             title={showWheel ? "Ocultar Rueda" : "Mostrar Rueda"}
+            aria-label={showWheel ? "Ocultar rueda" : "Mostrar rueda"}
+            aria-expanded={showWheel}
           >
-            {showWheel ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
+            {showWheel ? <ChevronUp className="w-4 h-4" aria-hidden="true" /> : <ChevronDown className="w-4 h-4" aria-hidden="true" />}
           </button>
         </div>
       </div>
 
       {/* Navigation Tabs */}
       <div className="border-b border-border mb-6">
-        <nav className="flex space-x-8">
+        <nav className="flex space-x-8" aria-label="Secciones del Dreamspell">
           <button
             onClick={() => setActiveTab('calculator')}
+            aria-current={activeTab === 'calculator' ? 'page' : undefined}
             className={`py-2 px-1 border-b-2 font-medium text-sm transition-colors ${activeTab === 'calculator'
               ? 'border-primary text-primary'
               : 'border-transparent text-muted-foreground hover:text-foreground'
@@ -140,6 +147,7 @@ export function DreamspellCalculator({ mayaEngine, className = '' }: DreamspellC
           </button>
           <button
             onClick={() => setActiveTab('education')}
+            aria-current={activeTab === 'education' ? 'page' : undefined}
             className={`py-2 px-1 border-b-2 font-medium text-sm transition-colors ${activeTab === 'education'
               ? 'border-primary text-primary'
               : 'border-transparent text-muted-foreground hover:text-foreground'
@@ -179,8 +187,8 @@ export function DreamspellCalculator({ mayaEngine, className = '' }: DreamspellC
 
           {/* Results Grid */}
           {isLoading && (
-            <div className="bg-card rounded-lg shadow-sm p-12 text-center">
-              <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary mx-auto"></div>
+            <div className="bg-card rounded-lg shadow-sm p-12 text-center" role="status">
+              <div aria-hidden="true" className="motion-safe:animate-spin rounded-full h-8 w-8 border-b-2 border-primary mx-auto"></div>
               <p className="mt-4 text-muted-foreground">Calculando energías...</p>
             </div>
           )}
@@ -231,7 +239,7 @@ export function DreamspellCalculator({ mayaEngine, className = '' }: DreamspellC
                       <h5 className="text-[10px] font-medium text-green-800 dark:text-green-200 uppercase tracking-wider">Guía</h5>
                       <p className="text-xs font-medium text-green-700 dark:text-green-300">{result.oracle.guide.seal.name}</p>
                     </div>
-                    <div className="text-center p-2 bg-blue-50 dark:bg-blue-900/20 rounded border border-blue-100 dark:border-blue-800">
+                    <div className="text-center p-2 bg-blue-500/10 dark:bg-blue-900/20 rounded border border-blue-100 dark:border-blue-800">
                       <h5 className="text-[10px] font-medium text-blue-800 dark:text-blue-200 uppercase tracking-wider">Análogo</h5>
                       <p className="text-xs font-medium text-blue-700 dark:text-blue-300">{result.oracle.analog.seal.name}</p>
                     </div>

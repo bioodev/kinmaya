@@ -91,7 +91,7 @@ export function AIChat({ kinData, initialPrompt }: AIChatProps) {
     }
   }
 
-  const handleKeyPress = (e: React.KeyboardEvent) => {
+  const handleKeyDown = (e: React.KeyboardEvent) => {
     if (e.key === 'Enter' && !e.shiftKey) {
       e.preventDefault()
       handleSendMessage()
@@ -106,16 +106,16 @@ export function AIChat({ kinData, initialPrompt }: AIChatProps) {
   ]
 
   return (
-    <div id="ai-chat-container" className="maya-container">
+    <div id="ai-chat-container" className="maya-container" lang="en">
       <div id="ai-chat-card" className="maya-card h-96 flex flex-col">
         {/* Header */}
-        <div id="ai-chat-header" className="flex items-center gap-3 p-4 border-b border-gray-200">
-          <div id="ai-chat-avatar" className="w-8 h-8 bg-primary-100 rounded-full flex items-center justify-center">
-            <Sparkles className="w-4 h-4 text-primary-600" />
+        <div id="ai-chat-header" className="flex items-center gap-3 p-4 border-b border-border">
+          <div id="ai-chat-avatar" className="w-8 h-8 bg-primary/10 rounded-full flex items-center justify-center">
+            <Sparkles className="w-4 h-4 text-primary" />
           </div>
           <div id="ai-chat-title">
-            <h3 className="font-semibold text-gray-900">Maya AI Guide</h3>
-            <p className="text-sm text-gray-600">Ask me about Maya calendar wisdom</p>
+            <h1 className="text-lg font-semibold text-foreground">Maya AI Guide</h1>
+            <p className="text-sm text-muted-foreground">Ask me about Maya calendar wisdom</p>
           </div>
         </div>
 
@@ -133,8 +133,8 @@ export function AIChat({ kinData, initialPrompt }: AIChatProps) {
             >
               <div className={`w-8 h-8 rounded-full flex items-center justify-center ${
                 message.role === 'user'
-                  ? 'bg-primary-600 text-white'
-                  : 'bg-gray-100 text-gray-600'
+                  ? 'bg-primary text-primary-foreground'
+                  : 'bg-muted text-muted-foreground'
               }`}>
                 {message.role === 'user' ? (
                   <User className="w-4 h-4" />
@@ -148,12 +148,12 @@ export function AIChat({ kinData, initialPrompt }: AIChatProps) {
               }`}>
                 <div className={`inline-block p-3 rounded-lg ${
                   message.role === 'user'
-                    ? 'bg-primary-600 text-white'
-                    : 'bg-gray-100 text-gray-900'
+                    ? 'bg-primary text-primary-foreground'
+                    : 'bg-muted text-foreground'
                 }`}>
                   <p className="text-sm whitespace-pre-wrap">{message.content}</p>
                 </div>
-                <p className="text-xs text-gray-500 mt-1">
+                <p className="text-xs text-muted-foreground mt-1">
                   {message.timestamp.toLocaleTimeString()}
                 </p>
               </div>
@@ -162,14 +162,14 @@ export function AIChat({ kinData, initialPrompt }: AIChatProps) {
           
           {loading && (
             <div id="ai-chat-loading" className="flex items-start gap-3" role="status" aria-label="AI is typing">
-              <div className="w-8 h-8 bg-gray-100 rounded-full flex items-center justify-center">
-                <Bot className="w-4 h-4 text-gray-600" />
+              <div className="w-8 h-8 bg-muted rounded-full flex items-center justify-center">
+                <Bot className="w-4 h-4 text-muted-foreground" />
               </div>
-              <div className="bg-gray-100 p-3 rounded-lg">
+              <div className="bg-muted p-3 rounded-lg">
                 <div className="flex space-x-1">
-                  <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" aria-hidden="true"></div>
-                  <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style={{ animationDelay: '0.1s' }} aria-hidden="true"></div>
-                  <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style={{ animationDelay: '0.2s' }} aria-hidden="true"></div>
+                  <div className="w-2 h-2 bg-muted-foreground rounded-full motion-safe:animate-bounce" aria-hidden="true"></div>
+                  <div className="w-2 h-2 bg-muted-foreground rounded-full motion-safe:animate-bounce" style={{ animationDelay: '0.1s' }} aria-hidden="true"></div>
+                  <div className="w-2 h-2 bg-muted-foreground rounded-full motion-safe:animate-bounce" style={{ animationDelay: '0.2s' }} aria-hidden="true"></div>
                 </div>
               </div>
             </div>
@@ -180,15 +180,15 @@ export function AIChat({ kinData, initialPrompt }: AIChatProps) {
 
         {/* Quick Prompts */}
         {messages.length <= 2 && (
-          <div id="ai-chat-quick-prompts" className="px-4 py-2 border-t border-gray-200">
-            <p id="ai-chat-quick-prompts-label" className="text-xs text-gray-600 mb-2">Quick questions:</p>
+          <div id="ai-chat-quick-prompts" className="px-4 py-2 border-t border-border">
+            <p id="ai-chat-quick-prompts-label" className="text-xs text-muted-foreground mb-2">Quick questions:</p>
             <div id="ai-chat-quick-prompts-list" className="flex flex-wrap gap-2">
               {quickPrompts.map((prompt) => (
                 <button
                   key={prompt}
                   id={`ai-chat-quick-prompt-${prompt.replace(/\s+/g, '-').toLowerCase()}`}
                   onClick={() => handleSendMessage(prompt)}
-                  className="text-xs px-3 py-1 bg-gray-100 hover:bg-gray-200 rounded-full text-gray-700 transition-colors"
+                  className="text-xs px-3 py-2 bg-muted hover:bg-accent rounded-full text-foreground transition-colors"
                   disabled={loading}
                   aria-label={`Send prompt: ${prompt}`}
                 >
@@ -200,15 +200,17 @@ export function AIChat({ kinData, initialPrompt }: AIChatProps) {
         )}
 
         {/* Input */}
-        <div id="ai-chat-input-container" className="p-4 border-t border-gray-200">
+        <div id="ai-chat-input-container" className="p-4 border-t border-border">
           <div id="ai-chat-input-form" className="flex gap-2">
             <textarea
               id="ai-chat-textarea"
+              name="message"
+              autoComplete="off"
               value={input}
               onChange={(e) => setInput(e.target.value)}
-              onKeyPress={handleKeyPress}
-              placeholder="Ask me about Maya calendar wisdom..."
-              className="flex-1 resize-none rounded-md border-gray-300 shadow-sm focus:border-primary-500 focus:ring-primary-500 text-sm"
+              onKeyDown={handleKeyDown}
+              placeholder="Ask me about Maya calendar wisdom…"
+              className="flex-1 resize-none rounded-md border-border shadow-sm focus:border-ring focus:ring-ring text-sm"
               rows={1}
               disabled={loading}
               aria-label="Type your message here"
@@ -218,7 +220,7 @@ export function AIChat({ kinData, initialPrompt }: AIChatProps) {
               id="ai-chat-send-button"
               onClick={() => handleSendMessage()}
               disabled={!input.trim() || loading}
-              className="px-4 py-2 bg-primary-600 text-white rounded-md hover:bg-primary-700 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed"
+              className="px-4 py-2 bg-primary text-primary-foreground rounded-md hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed"
               aria-label="Send message"
             >
               <Send className="w-4 h-4" />

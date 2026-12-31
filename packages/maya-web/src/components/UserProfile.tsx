@@ -133,20 +133,22 @@ export function UserProfile() {
     const kinData = profile.kinData?.calculationData || profile.natalChart?.chartData?.centralKin
 
     return (
-      <div 
-        className={`maya-card p-4 cursor-pointer transition-all ${
-          isActive ? 'ring-2 ring-primary-500 bg-primary-50' : 'hover:shadow-md'
+      <button
+        type="button"
+        className={`maya-card block w-full p-4 text-left cursor-pointer ${
+          isActive ? 'ring-2 ring-primary bg-primary/10' : 'hover:shadow-md'
         }`}
         onClick={() => setActiveProfile(profile)}
+        aria-pressed={isActive}
       >
         <div className="flex items-start justify-between">
           <div className="flex-1">
             <div className="flex items-center gap-2 mb-2">
-              <User className="w-4 h-4 text-gray-600" />
-              <h3 className="font-semibold text-gray-900">{profile.name}</h3>
+              <User className="w-4 h-4 text-muted-foreground" />
+              <h3 className="font-semibold text-foreground">{profile.name}</h3>
             </div>
             
-            <div className="space-y-1 text-sm text-gray-600">
+            <div className="space-y-1 text-sm text-muted-foreground">
               <div className="flex items-center gap-2">
                 <Calendar className="w-3 h-3" />
                 <span>{formatDate(new Date(profile.birthDate))}</span>
@@ -168,27 +170,27 @@ export function UserProfile() {
             </div>
           </div>
           
-          <div className="text-xs text-gray-500">
+          <div className="text-xs text-muted-foreground">
             Kin {profile.kinData?.kinNumber || profile.natalChart?.centralKin}
           </div>
         </div>
-      </div>
+      </button>
     )
   }
 
   if (settingsLoading) {
     return (
-      <div className="maya-container-wide">
+      <div className="maya-container-wide" lang="en">
         <div className="text-center">
-          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary-600 mx-auto mb-4"></div>
-          <p className="text-gray-600">Loading profile...</p>
+          <div className="motion-safe:animate-spin rounded-full h-12 w-12 border-b-2 border-primary mx-auto mb-4"></div>
+          <p className="text-muted-foreground">Loading profile...</p>
         </div>
       </div>
     )
   }
 
   return (
-    <div className="maya-container-wide">
+    <div className="maya-container-wide" lang="en">
       <div className="text-center">
         <h1 className="page-title mb-3">
           User Profiles
@@ -206,7 +208,7 @@ export function UserProfile() {
               <h2 className="text-xl font-semibold">Profiles</h2>
               <button
                 onClick={() => setIsEditing(true)}
-                className="flex items-center gap-2 px-3 py-2 text-sm bg-primary-600 text-white rounded-md hover:bg-primary-700"
+                className="flex items-center gap-2 px-3 py-2 text-sm bg-primary text-primary-foreground rounded-md hover:bg-primary/90"
               >
                 <Plus className="w-4 h-4" />
                 New
@@ -215,7 +217,7 @@ export function UserProfile() {
 
             {/* Add Profile Form */}
             {isEditing && (
-              <div className="mb-4 p-4 bg-gray-50 rounded-lg">
+              <div className="mb-4 p-4 bg-muted/50 rounded-lg">
                 <h3 className="font-medium mb-3">Create New Profile</h3>
                 <div className="space-y-3">
                   <input
@@ -242,7 +244,7 @@ export function UserProfile() {
                   <div className="flex gap-2">
                     <button
                       onClick={handleCreateProfile}
-                      className="flex-1 flex items-center justify-center gap-2 px-3 py-2 text-sm bg-primary-600 text-white rounded-md hover:bg-primary-700"
+                      className="flex-1 flex items-center justify-center gap-2 px-3 py-2 text-sm bg-primary text-primary-foreground rounded-md hover:bg-primary/90"
                     >
                       <Save className="w-4 h-4" />
                       Save
@@ -252,7 +254,7 @@ export function UserProfile() {
                         setIsEditing(false)
                         setEditForm({ name: '', birthDate: undefined, notes: '' })
                       }}
-                      className="px-3 py-2 text-sm border border-gray-300 rounded-md hover:bg-gray-50"
+                      className="px-3 py-2 text-sm border border-border rounded-md hover:bg-accent"
                     >
                       Cancel
                     </button>
@@ -263,7 +265,7 @@ export function UserProfile() {
 
             <div className="space-y-3">
               {profiles.length === 0 ? (
-                <div className="text-center py-8 text-gray-500">
+                <div className="text-center py-8 text-muted-foreground">
                   <User className="w-12 h-12 mx-auto mb-2 opacity-50" />
                   <p>No profiles yet</p>
                   <p className="text-sm">Create one to get started</p>
@@ -285,27 +287,31 @@ export function UserProfile() {
               <div className="maya-card p-6">
                 <div className="flex items-start justify-between mb-4">
                   <div>
-                    <h2 className="text-2xl font-bold text-gray-900">{activeProfile.name}</h2>
-                    <p className="text-gray-600">{formatDate(new Date(activeProfile.birthDate))}</p>
+                    <h2 className="text-2xl font-bold text-foreground">{activeProfile.name}</h2>
+                    <p className="text-muted-foreground">{formatDate(new Date(activeProfile.birthDate))}</p>
                   </div>
-                  <button className="p-2 text-gray-500 hover:text-gray-700">
-                    <Edit3 className="w-5 h-5" />
+                  <button
+                    type="button"
+                    className="p-2.5 text-muted-foreground hover:text-foreground"
+                    aria-label="Editar perfil"
+                  >
+                    <Edit3 className="w-5 h-5" aria-hidden="true" />
                   </button>
                 </div>
 
                 {activeProfile.kinData && (
                   <div className="grid md:grid-cols-2 gap-4">
                     <div>
-                      <h3 className="font-medium text-gray-700 mb-2">Maya Kin</h3>
-                      <div className="text-2xl font-bold text-primary-700">
+                      <h3 className="font-medium text-foreground mb-2">Maya Kin</h3>
+                      <div className="text-2xl font-bold text-primary">
                         {activeProfile.kinData.toneNumber} {activeProfile.kinData.sealName}
                       </div>
-                      <div className="text-sm text-gray-600">
+                      <div className="text-sm text-muted-foreground">
                         Kin {activeProfile.kinData.kinNumber}
                       </div>
                     </div>
                     <div>
-                      <h3 className="font-medium text-gray-700 mb-2">Long Count</h3>
+                      <h3 className="font-medium text-foreground mb-2">Long Count</h3>
                       <div className="text-lg font-mono text-blue-700">
                         {activeProfile.kinData.longCount}
                       </div>
@@ -320,14 +326,14 @@ export function UserProfile() {
                   <h3 className="text-xl font-semibold mb-4">Natal Chart Summary</h3>
                   <div className="grid md:grid-cols-2 gap-4">
                     <div>
-                      <h4 className="font-medium text-gray-700 mb-2">Central Kin</h4>
-                      <div className="text-lg font-semibold text-primary-700">
+                      <h4 className="font-medium text-foreground mb-2">Central Kin</h4>
+                      <div className="text-lg font-semibold text-primary">
                         Kin {activeProfile.natalChart.centralKin}
                       </div>
                     </div>
                     <div>
-                      <h4 className="font-medium text-gray-700 mb-2">Supporting Kins</h4>
-                      <div className="text-sm space-y-1 text-gray-600">
+                      <h4 className="font-medium text-foreground mb-2">Supporting Kins</h4>
+                      <div className="text-sm space-y-1 text-muted-foreground">
                         <div>Guide: Kin {activeProfile.natalChart.guideKin}</div>
                         <div>Challenge: Kin {activeProfile.natalChart.challengeKin}</div>
                         <div>Hidden: Kin {activeProfile.natalChart.hiddenKin}</div>
@@ -343,31 +349,31 @@ export function UserProfile() {
                 <h3 className="text-xl font-semibold mb-4">Profile Statistics</h3>
                 <div className="grid md:grid-cols-3 gap-4 text-center">
                   <div>
-                    <div className="text-2xl font-bold text-primary-600">
+                    <div className="text-2xl font-bold text-primary">
                       {Math.floor((Date.now() - new Date(activeProfile.birthDate).getTime()) / (1000 * 60 * 60 * 24))}
                     </div>
-                    <div className="text-sm text-gray-600">Days Lived</div>
+                    <div className="text-sm text-muted-foreground">Days Lived</div>
                   </div>
                   <div>
                     <div className="text-2xl font-bold text-green-600">
                       {Math.floor((Date.now() - new Date(activeProfile.birthDate).getTime()) / (1000 * 60 * 60 * 24 * 260))}
                     </div>
-                    <div className="text-sm text-gray-600">Tzolk'in Cycles</div>
+                    <div className="text-sm text-muted-foreground">Tzolk'in Cycles</div>
                   </div>
                   <div>
                     <div className="text-2xl font-bold text-blue-600">
                       {new Date().getFullYear() - new Date(activeProfile.birthDate).getFullYear()}
                     </div>
-                    <div className="text-sm text-gray-600">Solar Years</div>
+                    <div className="text-sm text-muted-foreground">Solar Years</div>
                   </div>
                 </div>
               </div>
             </div>
           ) : (
             <div className="maya-card p-12 text-center">
-              <User className="w-16 h-16 mx-auto mb-4 text-gray-400" />
-              <h3 className="text-xl font-semibold text-gray-600 mb-2">No Profile Selected</h3>
-              <p className="text-gray-500">Select a profile from the list to view details</p>
+              <User className="w-16 h-16 mx-auto mb-4 text-muted-foreground" />
+              <h3 className="text-xl font-semibold text-muted-foreground mb-2">No Profile Selected</h3>
+              <p className="text-muted-foreground">Select a profile from the list to view details</p>
             </div>
           )}
         </div>
