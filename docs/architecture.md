@@ -30,7 +30,10 @@ Librería TypeScript sin dependencias de ejecución. Se compila con `tsup` a ESM
 
 ### `packages/maya-web`
 
-React 18 + Vite 5 + Tailwind + Radix UI. Navegación por estado en `App.tsx` (sin router).
+React 18 + Vite 5 + Tailwind + Radix UI. Navegación por hash (`#/calculator`, `#/chart`...) con
+`src/hooks/useHashView.ts`: cada vista tiene URL enlazable y Atrás/Adelante funciona sin router ni
+reglas de servidor. Las vistas se cargan con `React.lazy`; `document.title` y el foco (`main#contenido`)
+cambian con cada vista, y `<html lang>` sigue al idioma de i18n.
 
 - Vistas (`src/components/`): `DailySync`, `KinCalculator` (Explorador), `AdvancedKinCalculator`,
   `NatalChart`, `Compatibility`, `AIChat`, `UserProfile`, `DreamspellCalculator`.
@@ -63,8 +66,11 @@ el motor debe compilarse antes.
 
 - Build de la web: `pnpm --filter "@kinmaya/maya-web..." build` (motor y luego `vite build`).
   Salida: `packages/maya-web/dist`.
-- `netlify.toml` (raíz): ese comando, `publish = "packages/maya-web/dist"`, Node 20, pnpm 8.15.1 y
-  redirección SPA a `index.html`.
+- `netlify.toml` (raíz): ese comando, `publish = "packages/maya-web/dist"`, Node 20, pnpm 8.15.1,
+  caché `immutable` para `/assets/*` y cabeceras de seguridad. Sin fallback `/*` a `index.html`: como la
+  navegación es por hash, las rutas inexistentes devuelven 404 (`public/404.html`). `robots.txt`,
+  `sitemap.xml` y `og.png` (generado con `pnpm --filter @kinmaya/maya-web og`, Chrome headless) viven en
+  `public/`. Sin sourcemaps públicos.
 - El script `build` de la web no corre `tsc` (hay 32 errores de variables sin usar);
   `pnpm --filter @kinmaya/maya-web type-check` los muestra.
 

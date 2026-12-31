@@ -165,3 +165,44 @@ Un único bundle JS (`/assets/index-*.js`, ~162 kB gzip) con las 8 vistas cargad
 - `ai`: no se envió ningún mensaje (no se probó la integración con el proveedor de IA).
 - Componentes no montados en `App.tsx` (p. ej. `DateTimePickerDemo.tsx`) no se auditaron.
 - No se revisó la consola del navegador de forma sistemática.
+
+
+---
+
+## Estado de los hallazgos (2026-12-31)
+
+Commits: `db6a5c5` (metadatos, robots, sitemap, og, 404, cabeceras, sin sourcemaps), `9f396ca`
+(estructura, URLs por hash, lazy, menú móvil), `7e8434f` (contraste, reduced-motion, focus-visible,
+color-scheme), `a7d02a5` (vistas: etiquetas, tarjetas, rueda, encabezados).
+
+| Hallazgo | Estado |
+|---|---|
+| C-01 contraste | Corregido (tokens `--primary`/`--primary-foreground`, tokens en lugar de `text-gray/blue`, texto de kin ajustado por luminancia con `lib/color.ts`). |
+| H-01 metadatos / soft-404 | Corregido: `og:*`, `twitter:*`, `canonical`, `theme-color`, `robots.txt`, `sitemap.xml`, `og.png`, `404.html` (sin fallback `/*`). |
+| H-02 skip link, h1, URL | Corregido: skip link, `main#contenido`, un `h1` por vista, título por vista, URL por hash. Sin `<footer>` (no aplica). |
+| H-03 menú móvil | Corregido: `invisible` al cerrar, Escape, foco, un solo `nav`. |
+| H-04 reduced-motion | Corregido (bloque global + `motion-safe:`). |
+| H-05 desbordamiento 375 px | Corregido (`flex-wrap`, rueda con `viewBox`). |
+| H-06 / H-07 controles | Corregido (label, `aria-label`, tarjeta como `button`). |
+| M-01 idioma | Parcial: `lang` dinámico y navbar traducida; `Compatibility`, `AIChat`, `UserProfile` y `DailySync` siguen en inglés (marcados `lang="en"`). Pendiente traducirlas. |
+| M-02 label-in-name | Corregido. |
+| M-03 `:focus-visible` | Corregido en `index.css` y `Badge`. |
+| M-04 locales | Parcial: `formatDate` y Cuenta Larga usan el idioma activo; `DailySync`/`AIChat` (vistas en inglés) no. |
+| M-05 objetivos táctiles | Parcial: navbar, refrescar, casilla, chips y botones de iconos ampliados; "Hoy"/"Nuevo" sin cambios. |
+| M-06 color-scheme / theme-color | Corregido (incluye script inline contra el parpadeo). |
+| M-07 LCP / bundle | Parcial: `index` pasó de 177 kB a 131 kB gzip con code-splitting; sin prerender. |
+| M-08 sourcemap / caché | Corregido. |
+| M-09 orden de encabezados | Corregido (`CardTitle` pasa a h2, etc.). |
+| B-02 `transition-all` | Corregido en navbar, `index.css`, toggle de tema; quedan usos puntuales en `ui/`. |
+| B-03 emoji ⚠️ | Corregido (se quitó del nombre; el icono es decorativo). |
+| B-04 loaders | Parcial: spinners con `motion-safe:` y `aria-hidden`/`role=status` en Dreamspell. |
+| B-05 chat | Corregido (`…`, `onKeyDown`, `name`, `autoComplete`). |
+
+### Puntuaciones tras los cambios (Lighthouse, build local, escritorio salvo indicación)
+
+Accesibilidad / Buenas prácticas / SEO. Portada (navigation): escritorio 100/100/100, móvil 100/100/100
+(antes 96/100/91). Vistas (snapshot, SEO 100 al heredar la portada): `calculator`, `advanced`, `chart`,
+`compatibility`, `ai`, `profile`, `dreamspell` = 100 en tema oscuro (antes 88-96); `sync`, `calculator`,
+`compatibility`, `dreamspell` también 100 en tema claro. Sin desbordamiento a 375 px en las 8 vistas
+(incluida la rueda). Con `prefers-reduced-motion: reduce` no quedan animaciones decorativas.
+Agentic browsing (`llms-txt`, `ard-schema`) sigue en 50/33: informativo, fuera de alcance.
