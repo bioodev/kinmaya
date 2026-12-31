@@ -118,6 +118,7 @@ La app web no tiene pruebas automáticas.
 
 ## Límites
 
+- Dependencias: OSV-Scanner (2026-12-30) bajó de 67 a 7 avisos; quedan upgrades mayores pendientes en [docs/analisis/2026-12-30-osv-scanner.md](docs/analisis/2026-12-30-osv-scanner.md).
 - Proyecto personal en desarrollo (versión 0.1.0, sin publicar en npm).
 - La Guía IA no llama a ningún modelo: devuelve textos de plantilla y no hay SDK de IA instalado.
   Si se conecta un modelo, la clave no debe ir en una variable `VITE_*` (quedaría en el bundle

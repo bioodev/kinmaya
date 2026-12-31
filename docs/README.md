@@ -38,6 +38,10 @@
 - [plans/2025-11-24-plan-maya-engine.md](plans/2025-11-24-plan-maya-engine.md): plan del motor.
 - [plans/2025-11-24-plan-i18n.md](plans/2025-11-24-plan-i18n.md): plan de internacionalización.
 
+## Análisis
+
+- [analisis/2026-12-30-osv-scanner.md](analisis/2026-12-30-osv-scanner.md): vulnerabilidades de dependencias (OSV-Scanner), 67 → 7.
+
 ## Referencias
 
 Notas de investigación. Varias son conversaciones con asistentes de IA que resumen fuentes web

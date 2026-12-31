@@ -14,7 +14,8 @@ correlación GMT 584283) y app web React + Vite (`packages/maya-web`) que corre 
 pnpm install
 pnpm engine:build                              # la web importa el motor desde dist/
 pnpm web:dev                                   # http://localhost:3000
-pnpm test                                      # pruebas del motor (Vitest)
+pnpm test                                      # pruebas del motor (Vitest; queda en modo watch)
+pnpm audit:osv                                 # vulnerabilidades de dependencias (requiere el binario osv-scanner)
 pnpm --filter "@kinmaya/maya-web..." build     # build de la web (lo usa netlify.toml)
 pnpm --filter @kinmaya/maya-web type-check     # tsc; hoy con errores de variables sin usar
 ```
