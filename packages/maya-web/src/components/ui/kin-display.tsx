@@ -9,6 +9,8 @@ import useKinIcons, { KinData, IconSize } from '@/hooks/useKinIcons';
 import { IconVariant } from '@/hooks/useMayaIconPreferences';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
+import { useTheme } from '@/components/theme-provider';
+import { onColor, readableOnCard } from '@/lib/color';
 
 // Extended Kin data interface for richer displays
 export interface ExtendedKinData extends KinData {
@@ -67,6 +69,7 @@ export const KinDisplay: React.FC<KinDisplayProps> = ({
   id: customId
 }) => {
   const { KinIcon, getKinColor } = useKinIcons();
+  const { resolvedTheme } = useTheme();
 
   // Generate unique IDs based on kin data and custom ID
   const baseId = customId || `kin-display-${kinData.kin || kinData.tone}-${kinData.nahual}`;
@@ -103,6 +106,8 @@ export const KinDisplay: React.FC<KinDisplayProps> = ({
   if (!tone || !nahual) return null;
 
   const kinColor = color || getKinColor(nahual);
+  // El color del sello es contenido y no cambia; el texto se ajusta para cumplir contraste.
+  const kinTextColor = readableOnCard(kinColor, resolvedTheme);
 
   // Minimal variant - just icon and basic text
   if (variant === 'minimal') {
@@ -130,7 +135,7 @@ export const KinDisplay: React.FC<KinDisplayProps> = ({
           </div>
         )}
         {showText && (
-          <span id={textId} className="font-medium" style={{ color: kinColor }}>
+          <span id={textId} className="font-medium" style={{ color: kinTextColor }}>
             {toneName && nahualName ? `${toneName} ${nahualName}` : `${tone} ${nahual}`}
           </span>
         )}
@@ -171,7 +176,7 @@ export const KinDisplay: React.FC<KinDisplayProps> = ({
             </div>
           )}
           {showText && (
-            <div id={textId} className="font-medium" style={{ color: kinColor }}>
+            <div id={textId} className="font-medium" style={{ color: kinTextColor }}>
               {toneName && nahualName ? `${toneName} ${nahualName}` : `${tone} ${nahual}`}
             </div>
           )}
@@ -254,14 +259,14 @@ export const KinDisplay: React.FC<KinDisplayProps> = ({
 
             {showText && (
               <div className="text-center space-y-2">
-                <div className="text-lg font-bold" style={{ color: kinColor }}>
+                <div className="text-lg font-bold" style={{ color: kinTextColor }}>
                   {toneName && nahualName ? `${toneName} ${nahualName}` : `${tone} ${nahual}`}
                 </div>
 
                 {showBadges && (
                   <div className="flex justify-center gap-2 flex-wrap">
                     {color && (
-                      <Badge style={{ backgroundColor: kinColor, color: 'white' }}>
+                      <Badge style={{ backgroundColor: kinColor, color: onColor(kinColor), border: '1px solid currentColor' }}>
                         {color}
                       </Badge>
                     )}
@@ -312,7 +317,7 @@ export const KinDisplay: React.FC<KinDisplayProps> = ({
           )}
 
           {showText && (
-            <div className="font-bold text-lg mb-2" style={{ color: kinColor }}>
+            <div className="font-bold text-lg mb-2" style={{ color: kinTextColor }}>
               {toneName && nahualName ? `${toneName} ${nahualName}` : `${tone} ${nahual}`}
             </div>
           )}
@@ -323,7 +328,7 @@ export const KinDisplay: React.FC<KinDisplayProps> = ({
               layout === 'vertical' && 'justify-center'
             )}>
               {color && (
-                <Badge style={{ backgroundColor: kinColor, color: 'white' }}>
+                <Badge style={{ backgroundColor: kinColor, color: onColor(kinColor), border: '1px solid currentColor' }}>
                   {color}
                 </Badge>
               )}
@@ -377,14 +382,14 @@ export const KinDisplay: React.FC<KinDisplayProps> = ({
 
             {showText && (
               <div className="text-center space-y-2">
-                <div className="text-xl font-bold" style={{ color: kinColor }}>
+                <div className="text-xl font-bold" style={{ color: kinTextColor }}>
                   {toneName && nahualName ? `${toneName} ${nahualName}` : `${tone} ${nahual}`}
                 </div>
 
                 {showBadges && (
                   <div className="flex justify-center gap-2 flex-wrap">
                     {color && (
-                      <Badge style={{ backgroundColor: kinColor, color: 'white' }}>
+                      <Badge style={{ backgroundColor: kinColor, color: onColor(kinColor), border: '1px solid currentColor' }}>
                         {color}
                       </Badge>
                     )}
